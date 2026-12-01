@@ -1,0 +1,169 @@
+name: Catalog Gap Digest
+
+# CF-CATALOG-GAP-DIGEST (Drew, 2026-08-08). Emails Drew a ranked list of
+# the top-N catalog gap buckets — sets appearing most frequently in the
+# sold_comps unmatched pool with no card_catalog coverage. Each morning's
+# report is the day's checklist-acquisition hit-list. (tcdbBatchFill.cjs,
+# its original consumer, was deleted in D5 PR 5 — vendor feeds never mint.)
+#
+# Cadence: daily 10 UTC = 6 AM EDT (mirrors waitlist digest). Skips
+# silently on empty pool.
+#
+# CF-GAP-DIGEST-TRIAGE (Drew, 2026-08-31, approved the nightly measure +
+# classify). The job now runs checklist-gap-report.cjs --persist first, which
+# writes a dated artifact under backend/data/gap-reports/ and diffs against
+# the prior night; the digest then CLASSIFIES every gap (VOCAB-TWIN /
+# UNRELEASED / IMPOSSIBLE-COMPS / UNREACHABLE / DISPATCHABLE) before the mail
+# renders, and the artifact is committed so tomorrow has something to diff
+# against. ZERO catalog writes — the only write is the artifact file.
+
+on:
+  schedule:
+    - cron: "0 10 * * *"   # Daily 10 UTC = 6 AM EDT
+  workflow_dispatch:
+    inputs:
+      top_n:
+        description: 'Top-N buckets to report (default 20)'
+        required: false
+        type: string
+        default: '20'
+      sample_limit:
+        description: 'Pool scan cap (default 15000)'
+        required: false
+        type: string
+        default: '15000'
+      min_comps:
+        description: 'Gap report min-comps floor (default 500)'
+        required: false
+        type: string
+        default: '500'
+      dry_run:
+        description: 'Set to 1 to render + log the digest and send NOTHING (also skips the artifact commit)'
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      id-token: write
+      contents: write   # commits the night's gap-report artifact
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+      - name: Install deps + build dist
+        working-directory: backend
+        run: |
+          npm ci --prefer-offline --no-audit --no-fund
+          npm run build
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1259D9D213E34AE29B2DD54B3E755C4D }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_5AB8B3DC612348FD9D37DBE28FF40802 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_A45CF8552AE94AF68A046FB846E21206 }}
+      - name: Fetch prod env vars (never echoed)
+        id: env
+        run: |
+          COSMOS_CS=$(az webapp config appsettings list \
+            --name HobbyIQ3 --resource-group rg-hobbyiq-dev \
+            --query "[?name=='COSMOS_CONNECTION_STRING'].value" -o tsv | tr -d '\r\n')
+          ACS_CS=$(az webapp config appsettings list \
+            --name HobbyIQ3 --resource-group rg-hobbyiq-dev \
+            --query "[?name=='ACS_EMAIL_CONNECTION_STRING'].value" -o tsv | tr -d '\r\n')
+          FROM_ADDR=$(az webapp config appsettings list \
+            --name HobbyIQ3 --resource-group rg-hobbyiq-dev \
+            --query "[?name=='EMAIL_FROM_ADDRESS'].value" -o tsv | tr -d '\r\n')
+          FROM_NAME=$(az webapp config appsettings list \
+            --name HobbyIQ3 --resource-group rg-hobbyiq-dev \
+            --query "[?name=='EMAIL_FROM_NAME'].value" -o tsv | tr -d '\r\n')
+          DIGEST_TO=$(az webapp config appsettings list \
+            --name HobbyIQ3 --resource-group rg-hobbyiq-dev \
+            --query "[?name=='GAP_DIGEST_TO'].value" -o tsv | tr -d '\r\n')
+          if [ -z "$COSMOS_CS" ]; then echo "::error::COSMOS_CONNECTION_STRING empty"; exit 1; fi
+          if [ -z "$ACS_CS" ]; then echo "::error::ACS_EMAIL_CONNECTION_STRING empty"; exit 1; fi
+          if [ -z "$FROM_ADDR" ]; then echo "::error::EMAIL_FROM_ADDRESS empty"; exit 1; fi
+          echo "::add-mask::$COSMOS_CS"
+          echo "::add-mask::$ACS_CS"
+          echo "cs=$COSMOS_CS" >> "$GITHUB_OUTPUT"
+          echo "acs=$ACS_CS" >> "$GITHUB_OUTPUT"
+          echo "from_addr=$FROM_ADDR" >> "$GITHUB_OUTPUT"
+          echo "from_name=$FROM_NAME" >> "$GITHUB_OUTPUT"
+          echo "digest_to=$DIGEST_TO" >> "$GITHUB_OUTPUT"
+      # CF-GAP-DIGEST-TRIAGE. Measure + persist tonight's checklist gap report
+      # BEFORE the digest renders, so the mail has something to triage and
+      # diff. Writes only under backend/data/gap-reports/.
+      - name: Measure + persist checklist gap report
+        working-directory: backend
+        env:
+          COSMOS_CONNECTION_STRING: ${{ steps.env.outputs.cs }}
+        run: |
+          node scripts/checklist-gap-report.cjs \
+            --min-comps="${{ inputs.min_comps || '500' }}" \
+            --top=60 \
+            --persist
+
+      - name: Run gap digest
+        working-directory: backend
+        env:
+          COSMOS_CONNECTION_STRING: ${{ steps.env.outputs.cs }}
+          ACS_EMAIL_CONNECTION_STRING: ${{ steps.env.outputs.acs }}
+          EMAIL_FROM_ADDRESS: ${{ steps.env.outputs.from_addr }}
+          EMAIL_FROM_NAME: ${{ steps.env.outputs.from_name }}
+          GAP_DIGEST_TO: ${{ steps.env.outputs.digest_to }}
+          GAP_DIGEST_TOP_N: ${{ inputs.top_n || '20' }}
+          GAP_DIGEST_SAMPLE_LIMIT: ${{ inputs.sample_limit || '15000' }}
+          GAP_DIGEST_DRY_RUN: ${{ inputs.dry_run || '' }}
+        run: |
+          node scripts/emailCatalogGapDigest.cjs
+
+      # The dated artifact is the diff's memory: without a commit, every night
+      # is a baseline and nothing can ever read as CLOSED.
+      #
+      # 2026-09-07: this step failed on 09-06 and 09-07 (and will fail every
+      # night) at the push, not at the digest:
+      #
+      #   remote: error: GH006: Protected branch update failed for refs/heads/main.
+      #   remote: - 2 of 2 required status checks are expected.
+      #
+      # `main` requires two status checks, so a direct push from a cron can
+      # never land — the branch protection is correct and the push was always
+      # going to be refused. Everything the job exists to do (measure, persist,
+      # MAIL the digest — "send result: delivered=true") has already happened
+      # by this point; only the memory write fails.
+      #
+      # The report is uploaded as a run artifact instead. A red workflow whose
+      # actual work succeeded is the failure mode the marketplace refresh spent
+      # nine nights demonstrating: it trains the reader to ignore the red.
+      - name: Commit the night's gap-report artifact
+        if: ${{ inputs.dry_run != '1' }}
+        run: |
+          git config user.name "HobbyIQ"
+          git config user.email "noreply@hobby-iq.com"
+          git add backend/data/gap-reports/
+          if git diff --cached --quiet; then
+            echo "no gap-report change to commit"
+          else
+            git commit -m "chore(gap-digest): gap report $(date -u +%Y-%m-%d)"
+            # Protected — expected to be refused, and NOT a reason to fail the
+            # run. The upload below is what actually preserves the report.
+            if git push origin HEAD:main 2>/dev/null; then
+              echo "gap-report committed to main"
+            else
+              echo "::notice::push to protected main refused (expected) — the report ships as a run artifact"
+            fi
+          fi
+
+      - name: Upload the night's gap report
+        if: ${{ always() && inputs.dry_run != '1' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gap-report-${{ github.run_id }}
+          path: backend/data/gap-reports/
+          if-no-files-found: warn
+          retention-days: 90

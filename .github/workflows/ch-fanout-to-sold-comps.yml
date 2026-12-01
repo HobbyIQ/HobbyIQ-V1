@@ -1,0 +1,179 @@
+name: CH Fanout to sold_comps
+
+# CF-CH-FANOUT (Drew, 2026-08-10). Backfills the ~800K row gap between
+# ch_daily_sales (3.7M rows, 2018-04→2026-08) and sold_comps (2.9M
+# rows with source=cardhedge). The daily CH ingest writes only to
+# ch_daily_sales; sold_comps was seeded on-demand via user queries, so
+# long-tail cards are underrepresented in the unified pool.
+#
+# Idempotent — recordSoldComp dedups by contentHash. Safe to re-run
+# any range. Checkpoints via BULK_START_DATE/BULK_END_DATE so
+# multi-dispatch drains resume cleanly.
+#
+# Default: a 10-day window (NIGHTLY_WINDOW_DAYS) walked ONE DAY AT A TIME,
+# newest first. The day is the unit the time budget can stop between and the
+# date the relaunch resumes from. Use workflow_dispatch inputs to pick a
+# larger window or a historical range.
+
+on:
+  # CF-CH-FANOUT-NIGHTLY (Drew, 2026-08-13: "we need to be ingesting data from
+  # CH and TCA. It isn't moving.").
+  #
+  # This workflow was dispatch-only, so nothing routinely promoted CH data into
+  # the unified pool. The daily CH ingest lands ~81K rows/day in ch_daily_sales
+  # (verified working: 81,605 upserted 2026-08-12, 0 failed) but sold_comps was
+  # only ever seeded on demand. Result: the newest `source=cardhedge` sale in
+  # sold_comps was dated 2026-07-17 — nearly a month stale — while the raw rows
+  # sat there unused.
+  #
+  # 07:40 UTC runs after CH Daily Sales Ingest (~06:00 UTC, took 45m on its last
+  # run) so each night's file is present before the fan-out walks back over it.
+  # The default 10-day window plus contentHash dedup in recordSoldComp makes an
+  # overlapping re-run a no-op, so a late or missed CH ingest self-heals the
+  # next night instead of leaving a permanent hole.
+  schedule:
+    - cron: '40 7 * * *'
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: 'Newest date to process (walks backward). YYYY-MM-DD. Default: today.'
+        required: false
+        default: ''
+      end_date:
+        description: 'Oldest date to stop at. YYYY-MM-DD. Default: NIGHTLY_WINDOW_DAYS (10) back.'
+        required: false
+        default: ''
+      sport_filter:
+        description: 'Comma-separated sports (baseball,basketball,football,hockey,soccer). Blank = all sports incl. Pokemon.'
+        required: false
+        default: 'baseball,basketball,football,hockey,soccer'
+      concurrency:
+        description: 'Parallel recordSoldComp calls (default 8, max 32)'
+        required: false
+        default: '8'
+      slice_days:
+        description: 'Days per unit. Leave at 1 — the budget can only stop between units. Widen ONLY for an explicit historical bulk drain.'
+        required: false
+        default: '1'
+
+jobs:
+  fanout:
+    name: Backfill ch_daily_sales → sold_comps
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Build backend
+        working-directory: backend
+        run: npm run build
+
+      - name: Login to Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1259D9D213E34AE29B2DD54B3E755C4D }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_5AB8B3DC612348FD9D37DBE28FF40802 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_A45CF8552AE94AF68A046FB846E21206 }}
+
+      - name: Fetch Cosmos connection string
+        id: cosmos
+        run: |
+          CS=$(az webapp config appsettings list \
+            --name HobbyIQ3 --resource-group rg-hobbyiq-dev \
+            --query "[?name=='COSMOS_CONNECTION_STRING'].value" -o tsv | tr -d '\r\n')
+          if [ -z "$CS" ]; then echo "::error::COSMOS_CONNECTION_STRING empty"; exit 1; fi
+          echo "::add-mask::$CS"
+          echo "cs=$CS" >> "$GITHUB_OUTPUT"
+
+      - name: Run fan-out
+        working-directory: backend
+        env:
+          COSMOS_CONNECTION_STRING: ${{ steps.cosmos.outputs.cs }}
+          BACKFILL_APPLY: 'true'
+          BACKFILL_CONCURRENCY: ${{ inputs.concurrency }}
+          BULK_START_DATE: ${{ inputs.start_date }}
+          BULK_END_DATE: ${{ inputs.end_date }}
+          BULK_SPORT_FILTER: ${{ inputs.sport_filter }}
+          # CF-THE-UNIT-IS-ONE-DAY (2026-09-08). Was '14', under a
+          # NIGHTLY_WINDOW_DAYS of 10 -- a unit WIDER THAN THE WHOLE WINDOW, so
+          # every nightly and default-dispatch run was a SINGLE unit. The
+          # budget loop's only seam is between units, so it could never stop:
+          # run 34234951079 announced `budget 300m loop + 5m unit reserve`,
+          # opened one slice, and was cancelled by the 340-minute job timeout
+          # 5h39m later with no finishLane, no marker and no reconcile.
+          #
+          # A blank input means the scheduled run, which takes 1. An explicit
+          # historical bulk drain can still pass a wider value; it is a
+          # deliberate choice by an operator who is watching, not the default
+          # that governs the cron.
+          BULK_SLICE_DAYS: ${{ inputs.slice_days || '1' }}
+          NIGHTLY_WINDOW_DAYS: '10'
+          # CF-CH-FANOUT-TIME-BUDGET (2026-08-22). 300m sits below this job's
+          # timeout-minutes: 340, so the script stops itself on a DAY (and,
+          # within a day, a write-batch) boundary and PRINTS A SUMMARY
+          # instead of being cancelled mid-walk
+          # with no output. A cancelled run reads as "the fan-out is broken";
+          # a budgeted stop says exactly which window to resume from.
+          BULK_TIME_BUDGET_MIN: '300'
+        run: |
+          # CF-CH-FANOUT-NIGHTLY-WINDOW (2026-08-22). On a `schedule` trigger
+          # `inputs.*` are EMPTY, so BULK_END_DATE was unset and the script fell
+          # back to its own default of 2018-01-01 — an eight-year walk, every
+          # night. The header above documented a 30-day default that nothing
+          # implemented. That is what pushed the run past 340 minutes and got it
+          # cancelled on 2026-08-19, -20 and -21.
+          #
+          # Nightly only needs enough overlap to self-heal a missed night;
+          # contentHash dedup in recordSoldComp makes the overlap nearly free.
+          # Explicit dispatches still get whatever window they ask for.
+          if [ -z "$BULK_END_DATE" ]; then
+            BULK_END_DATE="$(date -u -d "${NIGHTLY_WINDOW_DAYS} days ago" +%Y-%m-%d)"
+            echo "No end_date supplied (scheduled run) -> defaulting to a ${NIGHTLY_WINDOW_DAYS}-day window ending $BULK_END_DATE"
+            export BULK_END_DATE
+          fi
+          echo "Running bulk-import-ch-daily-to-sold-comps.cjs"
+          echo "  APPLY=$BACKFILL_APPLY  CONCURRENCY=$BACKFILL_CONCURRENCY"
+          echo "  START=$BULK_START_DATE  END=$BULK_END_DATE  SPORTS=$BULK_SPORT_FILTER"
+          echo "  SLICE_DAYS=$BULK_SLICE_DAYS (the unit the budget stops between)"
+          echo "  TIME_BUDGET=${BULK_TIME_BUDGET_MIN}m (job timeout is 340m)"
+          node scripts/bulk-import-ch-daily-to-sold-comps.cjs
+
+      # Runs from `backend` because it require()s @azure/cosmos, which is
+      # installed there. Without this the step died on MODULE_NOT_FOUND and
+      # failed the whole run — the 2026-08-10 dispatch shows the fan-out itself
+      # completing slices of 219K / 142K / 60K rows and then the run going red
+      # on the report, which read as "CH fan-out is broken" when it had worked.
+      - name: Report post-run counts
+        working-directory: backend
+        env:
+          COSMOS_CONNECTION_STRING: ${{ steps.cosmos.outputs.cs }}
+        run: |
+          node -e "
+            const { CosmosClient } = require('@azure/cosmos');
+            const c = new CosmosClient(process.env.COSMOS_CONNECTION_STRING);
+            (async () => {
+              const chd = c.database('hobbyiq').container('ch_daily_sales');
+              const sc = c.database('hobbyiq').container('sold_comps');
+              const chdCount = await chd.items.query({ query: 'SELECT VALUE COUNT(1) FROM c' }).fetchAll();
+              const scChCount = await sc.items.query({ query: \"SELECT VALUE COUNT(1) FROM c WHERE c.source = 'cardhedge'\" }).fetchAll();
+              console.log('ch_daily_sales rows        :', (chdCount.resources[0] ?? 0).toLocaleString());
+              console.log('sold_comps cardhedge rows  :', (scChCount.resources[0] ?? 0).toLocaleString());
+              console.log('gap (approx)               :', ((chdCount.resources[0] ?? 0) - (scChCount.resources[0] ?? 0)).toLocaleString());
+            })();
+          "

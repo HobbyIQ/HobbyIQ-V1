@@ -1,0 +1,76 @@
+{
+  "source": "cardboardconnection-2026-09-13",
+  "sourceUrl": "https://www.cardboardconnection.com/2022-panini-spectra-football-nfl-cards",
+  "xlsxUrl": "https://www.cardboardconnection.com/wp-content/uploads/2023/01/2022-Panini-Spectra-Football-checklist-Excel-spreadsheet.xlsx",
+  "fetchedAt": "2026-09-13",
+  "sport": "football",
+  "year": 2022,
+  "setName": "2022 Panini Spectra Football",
+  "productKey": "2022-panini-spectra-football",
+  "setKey": "panini-spectra",
+  "subset": "2021 Spectra Football Vested Veterans Autographs",
+  "heldRows": {
+    "rows": 65,
+    "reason": "A card set's year is the PRODUCT's year, and a key never carries a year or a sport word (Drew 2026-09-13). These 65 rows across 13 colour rungs are a 2021 Spectra Football set that cardboardconnection listed on the 2022 page -- a redemption / update carry-over, not a 2022 subset. Registering `panini-spectra-2021-spectra-football-vested-veterans-autographs` would mint a key spelling the source's page layout rather than a card set. The rows stay staged and unwritten; if the source publishes a 2021 Spectra page naming Vested Veterans Autographs, they belong to the 2021 product's directory. Absent beats wrong."
+  },
+  "rowCount": 65,
+  "autoCount": 65,
+  "printRunCount": 65,
+  "distinctParallels": 12,
+  "parallelColumnAuthoritative": true,
+  "queueRank": 113,
+  "sectionsReport": [
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-celestial",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-gold",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-hyper",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-meta",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-nebula",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-neon-blue",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-neon-green",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-neon-marble",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-neon-orange",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-neon-pink",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-neon-splatter",
+      "rows": 5
+    },
+    {
+      "category": "auto-2021-spectra-football-vested-veterans-autographs-psychedelic",
+      "rows": 5
+    }
+  ]
+}

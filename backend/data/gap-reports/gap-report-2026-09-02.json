@@ -1,0 +1,377 @@
+{
+ "date": "2026-09-02",
+ "minComps": 500,
+ "generatedAt": "2026-09-02T10:19:59.998Z",
+ "gaps": [
+  {
+   "sport": "hockey",
+   "year": 2024,
+   "setKey": "upper-deck",
+   "comps": 13861,
+   "distinctNumbers": 1706,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 1706
+  },
+  {
+   "sport": "football",
+   "year": 2023,
+   "setKey": "panini-mosaic",
+   "comps": 15909,
+   "distinctNumbers": 689,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 689
+  },
+  {
+   "sport": "football",
+   "year": 2025,
+   "setKey": "panini-optic",
+   "comps": 25163,
+   "distinctNumbers": 657,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 657
+  },
+  {
+   "sport": "football",
+   "year": 2023,
+   "setKey": "panini-optic",
+   "comps": 54358,
+   "distinctNumbers": 600,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 600
+  },
+  {
+   "sport": "basketball",
+   "year": 2023,
+   "setKey": "panini-donruss",
+   "comps": 14612,
+   "distinctNumbers": 542,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 542
+  },
+  {
+   "sport": "football",
+   "year": 1976,
+   "setKey": "topps",
+   "comps": 13336,
+   "distinctNumbers": 523,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 523
+  },
+  {
+   "sport": "basketball",
+   "year": 2023,
+   "setKey": "panini-hoops",
+   "comps": 17276,
+   "distinctNumbers": 516,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 516
+  },
+  {
+   "sport": "football",
+   "year": 2020,
+   "setKey": "panini-select",
+   "comps": 14927,
+   "distinctNumbers": 513,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 513
+  },
+  {
+   "sport": "football",
+   "year": 2024,
+   "setKey": "panini-optic",
+   "comps": 101255,
+   "distinctNumbers": 507,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 507
+  },
+  {
+   "sport": "football",
+   "year": 2025,
+   "setKey": "panini-rookies-and-stars",
+   "comps": 21660,
+   "distinctNumbers": 454,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 454
+  },
+  {
+   "sport": "basketball",
+   "year": 2024,
+   "setKey": "panini-optic",
+   "comps": 22203,
+   "distinctNumbers": 453,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 453
+  },
+  {
+   "sport": "basketball",
+   "year": 2019,
+   "setKey": "panini-prizm",
+   "comps": 21069,
+   "distinctNumbers": 431,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 431
+  },
+  {
+   "sport": "basketball",
+   "year": 1992,
+   "setKey": "upper-deck",
+   "comps": 17763,
+   "distinctNumbers": 413,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 413
+  },
+  {
+   "sport": "football",
+   "year": 2020,
+   "setKey": "panini-mosaic",
+   "comps": 13875,
+   "distinctNumbers": 410,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 410
+  },
+  {
+   "sport": "basketball",
+   "year": 2019,
+   "setKey": "panini-select",
+   "comps": 27340,
+   "distinctNumbers": 372,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 372
+  },
+  {
+   "sport": "basketball",
+   "year": 2018,
+   "setKey": "panini-prizm",
+   "comps": 22886,
+   "distinctNumbers": 364,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 364
+  },
+  {
+   "sport": "football",
+   "year": 1972,
+   "setKey": "topps",
+   "comps": 17896,
+   "distinctNumbers": 353,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 353
+  },
+  {
+   "sport": "football",
+   "year": 2025,
+   "setKey": "panini-score",
+   "comps": 15955,
+   "distinctNumbers": 310,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 310
+  },
+  {
+   "sport": "football",
+   "year": 2020,
+   "setKey": "panini-optic",
+   "comps": 15790,
+   "distinctNumbers": 298,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 298
+  },
+  {
+   "sport": "football",
+   "year": 1969,
+   "setKey": "topps",
+   "comps": 14790,
+   "distinctNumbers": 274,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 274
+  },
+  {
+   "sport": "football",
+   "year": 1971,
+   "setKey": "topps",
+   "comps": 15271,
+   "distinctNumbers": 271,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 271
+  },
+  {
+   "sport": "football",
+   "year": 1970,
+   "setKey": "topps",
+   "comps": 15277,
+   "distinctNumbers": 270,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 270
+  },
+  {
+   "sport": "basketball",
+   "year": 2024,
+   "setKey": "panini-hoops",
+   "comps": 20214,
+   "distinctNumbers": 262,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 262
+  },
+  {
+   "sport": "baseball",
+   "year": 1952,
+   "setKey": "bowman",
+   "comps": 17191,
+   "distinctNumbers": 256,
+   "checklistRows": 1,
+   "coverage": 0.00390625,
+   "uncovered": 255
+  },
+  {
+   "sport": "pokemon",
+   "year": 2022,
+   "setKey": "swsh12a",
+   "comps": 24488,
+   "distinctNumbers": 239,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 239
+  },
+  {
+   "sport": "basketball",
+   "year": 2003,
+   "setKey": "upper-deck",
+   "comps": 15351,
+   "distinctNumbers": 219,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 219
+  },
+  {
+   "sport": "basketball",
+   "year": 1990,
+   "setKey": "fleer",
+   "comps": 15234,
+   "distinctNumbers": 208,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 208
+  },
+  {
+   "sport": "football",
+   "year": 1986,
+   "setKey": "topps",
+   "comps": 14079,
+   "distinctNumbers": 202,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 202
+  },
+  {
+   "sport": "basketball",
+   "year": 1996,
+   "setKey": "fleer",
+   "comps": 19162,
+   "distinctNumbers": 195,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 195
+  },
+  {
+   "sport": "basketball",
+   "year": 1996,
+   "setKey": "topps",
+   "comps": 13298,
+   "distinctNumbers": 190,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 190
+  },
+  {
+   "sport": "pokemon",
+   "year": 2024,
+   "setKey": "sv8a",
+   "comps": 41183,
+   "distinctNumbers": 250,
+   "checklistRows": 88,
+   "coverage": 0.352,
+   "uncovered": 162
+  },
+  {
+   "sport": "football",
+   "year": 1984,
+   "setKey": "topps",
+   "comps": 17309,
+   "distinctNumbers": 155,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 155
+  },
+  {
+   "sport": "baseball",
+   "year": 2001,
+   "setKey": "topps",
+   "comps": 21629,
+   "distinctNumbers": 1372,
+   "checklistRows": 1234,
+   "coverage": 0.8994169096209913,
+   "uncovered": 138
+  },
+  {
+   "sport": "basketball",
+   "year": 2024,
+   "setKey": "panini-prizm-monopoly-wnba",
+   "comps": 15157,
+   "distinctNumbers": 116,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 116
+  },
+  {
+   "sport": "basketball",
+   "year": 2024,
+   "setKey": "panini",
+   "comps": 15304,
+   "distinctNumbers": 59,
+   "checklistRows": 0,
+   "coverage": 0,
+   "uncovered": 59
+  },
+  {
+   "sport": "pokemon",
+   "year": 2023,
+   "setKey": "sv2a",
+   "comps": 48436,
+   "distinctNumbers": 239,
+   "checklistRows": 210,
+   "coverage": 0.8786610878661087,
+   "uncovered": 29
+  },
+  {
+   "sport": "pokemon",
+   "year": 1997,
+   "setKey": "japanese-rocket-gang",
+   "comps": 43993,
+   "distinctNumbers": 89,
+   "checklistRows": 65,
+   "coverage": 0.7303370786516854,
+   "uncovered": 24
+  }
+ ]
+}

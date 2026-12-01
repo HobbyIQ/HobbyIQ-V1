@@ -1,0 +1,166 @@
+{
+  "caseId": "case-12",
+  "category": "popular-baseline",
+  "query": "2024 Topps Chrome Paul Skenes RC",
+  "grade": "Raw",
+  "capturedAt": "2026-05-18T18:02:07.634Z",
+  "search": {
+    "pricingEngine": "monolith",
+    "engineVersion": "c75aa2586a126c8a05cb9d069d829ab38aa2f0f6",
+    "computedAt": "2026-05-18T17:56:41.374Z",
+    "success": true,
+    "query": "2024 Topps Chrome Paul Skenes RC",
+    "summary": "Buy — good value and market signals are positive.",
+    "marketTier": {
+      "value": 12,
+      "high": 14
+    },
+    "buyZone": [
+      9,
+      10
+    ],
+    "holdZone": [
+      10,
+      12
+    ],
+    "sellZone": [
+      12,
+      14
+    ],
+    "fairMarketValueLive": 12,
+    "marketValue": 12,
+    "predictedPrice": null,
+    "predictedPriceRange": null,
+    "predictedPriceAttribution": null,
+    "confidence": 0.95,
+    "source": "live",
+    "trendAnalysis": {
+      "market_direction": "up",
+      "change_from_older_to_recent": -60,
+      "liquidity": "Normal"
+    },
+    "regime": "stable",
+    "regimeConfidence": "high",
+    "regimeDiagnostics": {
+      "compsUsedForClassification": 27,
+      "windowDays": 90,
+      "slopePctPerMonth": 10.684,
+      "r2": 0.001,
+      "coefficientOfVariation": 0.291,
+      "recentMeanLast14d": 10.43,
+      "olderMean14to90d": null,
+      "pctChangeRecentVsOlder": null,
+      "classificationReason": "Regression noisy (R^2 0.00 < 0.2) but CoV 0.29 within tight band."
+    },
+    "predictedRange": {
+      "low": 9,
+      "high": 12.25
+    },
+    "predictedRangeDiagnostics": {
+      "windowAppliedDays": 120,
+      "compsAfterFilter": 27,
+      "mathApplied": "stable_p25_p75",
+      "sanityCapsApplied": [],
+      "weightedPercentileBuckets": null
+    },
+    "predictedRangeAdjustedConfidence": "high",
+    "supply": null,
+    "recentComps": [
+      {
+        "price": 11.5,
+        "title": "2024 Topps Chrome Update Series - Paul Skenes #USC88 (RC) - Raw",
+        "soldDate": "2026-05-18T00:31:00.000Z",
+        "grade": "Raw"
+      },
+      {
+        "price": 4.99,
+        "title": "PAUL SKENES 2024 TOPPS CHROME UPDATE #USC88 ROOKIE RC PIRATES - Raw",
+        "soldDate": "2026-05-17T22:14:00.000Z",
+        "grade": "Raw"
+      },
+      {
+        "price": 14.95,
+        "title": "2024 Topps Chrome Update Rookie RC Paul Skenes #USC88 Pittsburgh Pirates - Raw",
+        "soldDate": "2026-05-17T00:40:00.000Z",
+        "grade": "Raw"
+      },
+      {
+        "price": 10.5,
+        "title": "Topps 2024 Chrome Update #USC88 Paul Skenes RC Rookie Pittsburgh Pirates - Raw",
+        "soldDate": "2026-05-17T00:40:00.000Z",
+        "grade": "Raw"
+      },
+      {
+        "price": 9.75,
+        "title": "2024 Topps Chrome Update Paul Skenes (RC) #USC88 Pittsburgh Pirates - Raw",
+        "soldDate": "2026-05-16T18:50:00.000Z",
+        "grade": "Raw"
+      },
+      {
+        "price": 13,
+        "title": "2024 Topps Chrome Update Series - Paul Skenes #USC88 (RC) - Raw",
+        "soldDate": "2026-05-16T14:29:00.000Z",
+        "grade": "Raw"
+      },
+      {
+        "price": 10,
+        "title": "2024 Topps Chrome Update #USC88 Paul Skenes - Raw",
+        "soldDate": "2026-05-16T13:31:00.000Z",
+        "grade": "Raw"
+      },
+      {
+        "price": 7.5,
+        "title": "PAUL SKENES 2024 TOPPS CHROME UPDATE SERIES ROOKIE #USC88 PIRATES Q3110 - Raw",
+        "soldDate": "2026-05-16T00:16:00.000Z",
+        "grade": "Raw"
+      },
+      {
+        "price": 13.5,
+        "title": "Paul Skenes Rookie Card 2024 Topps Chrome Update Series -#USC88 (RC) Pirates ROY - Raw",
+        "soldDate": "2026-05-15T18:02:00.000Z",
+        "grade": "Raw"
+      },
+      {
+        "price": 8,
+        "title": "2024 Topps Chrome Update Series - Paul Skenes #USC88 (RC) - Raw",
+        "soldDate": "2026-05-15T17:49:00.000Z",
+        "grade": "Raw"
+      }
+    ],
+    "cardIdentity": {
+      "card_id": "1733687840609x910533527660592800",
+      "title": "Paul Skenes 2024 Topps Chrome Update Baseball",
+      "player": "Paul Skenes",
+      "set": "2024 Topps Chrome Update Baseball",
+      "year": null,
+      "number": "USC88",
+      "variant": "Base"
+    },
+    "gradeUsed": "Raw",
+    "compsUsed": 27,
+    "compsAvailable": 27,
+    "daysSinceNewestComp": null,
+    "variantWarning": [],
+    "neighborSynthesis": null,
+    "crossParallelAnchor": null,
+    "buySignal": null,
+    "parsedQuery": {
+      "playerName": "Paul Skenes",
+      "year": 2024,
+      "brand": "Topps",
+      "set": "Topps Chrome",
+      "parallel": null,
+      "isAuto": false,
+      "isPatch": false,
+      "isRookie": true,
+      "printRun": null,
+      "cardNumber": null,
+      "grade": null,
+      "gradingCompany": null,
+      "confidence": 0.9
+    },
+    "searchQuery": "2024 Paul Skenes Topps Chrome"
+  },
+  "cardHedgeCardId": null,
+  "priceById": null
+}

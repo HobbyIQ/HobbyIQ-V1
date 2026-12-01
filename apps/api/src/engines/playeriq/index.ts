@@ -1,0 +1,1 @@
+export { handlePlayerIQEvaluate } from "./service";

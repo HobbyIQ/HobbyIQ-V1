@@ -1,0 +1,106 @@
+name: Catalog Grade Explosion
+
+# Runs the CORE 12-tier grade explosion on card_catalog. Long-running
+# job — chunked so each invocation runs up to ~5.5 hours (under GH
+# Actions' 6-hour job timeout). Re-run on manual dispatch to continue
+# from where the last run left off (--limit=0 processes all remaining
+# identities that don't yet have gradeTier).
+
+on:
+  # Auto-dispatch daily at 06:00 UTC (~2 AM ET) — off-peak for Cosmos.
+  # Skips work if remaining=0 (script is a no-op then). Runs until
+  # grade explosion is fully materialized (~7 dispatches at current rate).
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max identities to explode this run (0=unlimited within timeout)'
+        required: false
+        default: '0'
+      concurrency:
+        description: 'Parallel batches per page (default 32; lower if 429s)'
+        required: false
+        default: '32'
+
+jobs:
+  explode:
+    name: Grade-Explode Catalog Identities
+    runs-on: ubuntu-latest
+    timeout-minutes: 350   # 5h 50m — leave buffer under 6hr GH cap
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      # explodeCatalogGrades requires dist/ (gradeLadder.service, and since D18
+      # writeReconciliation); dist/ is gitignored, and until D18 this nightly
+      # installed only @azure/cosmos at the repo root and crashed at require().
+      - name: Install backend deps
+        working-directory: backend
+        run: npm ci --omit=optional --no-audit --no-fund
+
+      - name: Build TS (the script requires dist/ — D18)
+        working-directory: backend
+        run: npx tsc
+
+      - name: Login to Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1259D9D213E34AE29B2DD54B3E755C4D }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_5AB8B3DC612348FD9D37DBE28FF40802 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_A45CF8552AE94AF68A046FB846E21206 }}
+
+      - name: Fetch Cosmos connection string
+        id: cosmos
+        run: |
+          CS=$(az webapp config appsettings list \
+            --name HobbyIQ3 --resource-group rg-hobbyiq-dev \
+            --query "[?name=='COSMOS_CONNECTION_STRING'].value" -o tsv | tr -d '\r\n')
+          if [ -z "$CS" ]; then echo "::error::COSMOS_CONNECTION_STRING empty"; exit 1; fi
+          echo "::add-mask::$CS"
+          echo "cs=$CS" >> "$GITHUB_OUTPUT"
+
+      - name: Run grade explosion
+        env:
+          COSMOS_CONNECTION_STRING: ${{ steps.cosmos.outputs.cs }}
+          CONCURRENCY: ${{ github.event.inputs.concurrency || '32' }}
+          SELF_THROTTLE_MS: '250'
+        run: |
+          LIMIT_ARG=""
+          if [ "${{ github.event.inputs.limit }}" != "0" ] && [ -n "${{ github.event.inputs.limit }}" ]; then
+            LIMIT_ARG="--limit=${{ github.event.inputs.limit }}"
+          fi
+          echo "Running: node backend/scripts/explodeCatalogGrades.cjs $LIMIT_ARG --apply (CONCURRENCY=$CONCURRENCY)"
+          node backend/scripts/explodeCatalogGrades.cjs $LIMIT_ARG --apply
+
+      # 2026-09-07: same defect as P2-5 (marketplace-listings-refresh) and the
+      # cardYear backfill — deps install under `backend/` only, so this inline
+      # `node -e` cannot resolve @azure/cosmos from the repo root. Latent
+      # rather than observed: the recent scheduled runs are all `cancelled`
+      # (timeout) and never reach this step, so it has been failing silently in
+      # waiting rather than in the logs.
+      - name: Report post-run state
+        working-directory: backend
+        env:
+          COSMOS_CONNECTION_STRING: ${{ steps.cosmos.outputs.cs }}
+        run: |
+          node -e "
+            const { CosmosClient } = require('@azure/cosmos');
+            const c = new CosmosClient(process.env.COSMOS_CONNECTION_STRING);
+            (async () => {
+              const cat = c.database('hobbyiq').container('card_catalog');
+              const graded = await cat.items.query({ query: \"SELECT VALUE COUNT(1) FROM c WHERE c.catalogBatch = 'grade-explode-2026-08-10'\" }).fetchAll();
+              const remaining = await cat.items.query({ query: \"SELECT VALUE COUNT(1) FROM c WHERE c.catalogVersion = 2 AND IS_DEFINED(c.hobbyiqCardId) AND NOT IS_DEFINED(c.gradeTier)\" }).fetchAll();
+              console.log('graded rows in prod:', graded.resources[0].toLocaleString());
+              console.log('identities remaining to explode:', remaining.resources[0].toLocaleString());
+            })();
+          "

@@ -1,0 +1,111 @@
+{
+  "scrapedAt": "2026-09-20T17:00:14.551Z",
+  "sourceUrl": "https://beckett-www.s3.amazonaws.com/news/news-content/uploads/2025/10/2025-26-Topps-Holiday-Basketball-Checklist.xlsx",
+  "sport": "basketball",
+  "year": 2025,
+  "setName": "2025-26 Topps Holiday Basketball",
+  "productKey": "2025-topps-holiday",
+  "setKey": "topps-holiday",
+  "rowCount": 4606,
+  "parallelColumnAuthoritative": true,
+  "sectionsReport": [
+    {
+      "sheet": "Base",
+      "section": "Base Set",
+      "category": "base",
+      "cards": 200,
+      "role": "anchor"
+    },
+    {
+      "sheet": "Base",
+      "section": "Base - SSP Variations",
+      "category": "insert-base-ssp-variations",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Base",
+      "section": "Base - SSP Back Variations",
+      "category": "insert-base-ssp-back-variations",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Autographs",
+      "category": "auto-autographs",
+      "cards": 92,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Autographs",
+      "category": "auto-autographs-2",
+      "cards": 4,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Relics",
+      "section": "Player Relics",
+      "category": "insert-player-relics",
+      "cards": 100,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Relics",
+      "section": "Dual Player Relics",
+      "category": "insert-dual-player-relics",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Relics",
+      "section": "Player Holiday-Shaped Relics",
+      "category": "insert-player-holiday-shaped-relics",
+      "cards": 24,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Relics",
+      "section": "Holiday Relics",
+      "category": "insert-holiday-relics",
+      "cards": 40,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Frostbite Finishers",
+      "category": "insert-frostbite-finishers",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Hidden Elf",
+      "category": "insert-hidden-elf",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Making The Nice List",
+      "category": "insert-making-the-nice-list",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Evergreen",
+      "category": "insert-evergreen",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Oversized Die-Cut Ornaments",
+      "category": "insert-oversized-die-cut-ornaments",
+      "cards": 20,
+      "role": "own-cards"
+    }
+  ]
+}

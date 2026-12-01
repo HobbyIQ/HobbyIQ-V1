@@ -1,0 +1,56 @@
+{
+  "name": "hobbyiq-backend",
+  "version": "1.0.0",
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "node dist/server.js",
+    "build": "tsc && node scripts/copy-static-data-to-dist.cjs && node scripts/write-build-info.cjs",
+    "zip": "node ../zip.js",
+    "ocr:report": "node scripts/ocr-quality-report.js",
+    "ocr:readiness": "node scripts/ocr-release-readiness.js",
+    "test": "vitest run --exclude \"**/harness/tier1/**\"",
+    "test:harness": "vitest run harness --exclude \"**/harness/tier1/**\"",
+    "test:harness:tier1": "vitest run harness/tier1"
+  },
+  "engines": {
+    "node": ">=18.x"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "@apple/app-store-server-library": "^3.1.0",
+    "@azure/communication-email": "^1.1.0",
+    "@azure/cosmos": "^4.9.3",
+    "@azure/identity": "^4.13.1",
+    "@azure/storage-blob": "^12.31.0",
+    "@opentelemetry/instrumentation-undici": "^0.28.0",
+    "apn": "^2.2.0",
+    "applicationinsights": "^3.14.0",
+    "cheerio": "^1.2.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "csv-parse": "^7.0.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.5.1",
+    "fast-xml-parser": "^5.10.0",
+    "ioredis": "^5.10.1",
+    "openai": "^6.45.0",
+    "sharp": "^0.34.5",
+    "stripe": "^22.3.2",
+    "xlsx": "^0.18.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.6.0",
+    "@types/supertest": "^7.2.0",
+    "playwright": "^1.62.1",
+    "supertest": "^7.2.2",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.5"
+  }
+}

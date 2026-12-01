@@ -1,0 +1,2190 @@
+{
+  "source": "cardboardconnection-2026-09-14",
+  "sourceUrl": "https://www.cardboardconnection.com/2019-20-panini-mosaic-basketball-cards",
+  "xlsxUrl": "https://cconnect.s3.amazonaws.com/wp-content/uploads/2020/06/2019-20-Panini-Mosaic-Basketball-checklist-Excel-spreadsheet.xlsx",
+  "fetchedAt": "2026-09-14",
+  "sport": "basketball",
+  "year": 2019,
+  "setName": "2019-20 Panini Mosaic Basketball",
+  "productKey": "2019-20-panini-mosaic-basketball",
+  "setKey": "panini-mosaic",
+  "rowCount": 11226,
+  "autoCount": 1048,
+  "printRunCount": 6682,
+  "distinctParallels": 38,
+  "parallelColumnAuthoritative": true,
+  "layout": "panini",
+  "rungRule": "R37 (Drew 2026-09-14): parallel = what the section title adds beyond the SHORTEST matching base anchor; a section matching no anchor is BLOCKED, never guessed.",
+  "sectionsBlocked": 0,
+  "blockedSectionTitles": [],
+  "parallelVocabulary": [
+    "Black",
+    "Choice Black Gold",
+    "Choice Fusion Red",
+    "Fast Break",
+    "Fast Break Silver",
+    "Gold",
+    "Mosaic",
+    "Mosaic Black",
+    "Mosaic Blue",
+    "Mosaic Blue Fluorescent",
+    "Mosaic Camo Pink",
+    "Mosaic Choice Black Gold",
+    "Mosaic Choice Fusion Red",
+    "Mosaic Choice Nebula",
+    "Mosaic Choice Peacock",
+    "Mosaic Choice Red and Green",
+    "Mosaic Fast Break Black",
+    "Mosaic Fast Break Blue",
+    "Mosaic Fast Break Gold",
+    "Mosaic Fast Break Pink",
+    "Mosaic Fast Break Purple",
+    "Mosaic Fast Break Silver",
+    "Mosaic Genesi",
+    "Mosaic Genesis",
+    "Mosaic Gold",
+    "Mosaic Green",
+    "Mosaic Green Swirl",
+    "Mosaic Orange Fluorescent",
+    "Mosaic Pink Flourescent",
+    "Mosaic Pink Fluorescent",
+    "Mosaic Pink Swirl",
+    "Mosaic Purple",
+    "Mosaic Reactive Blue",
+    "Mosaic Reactive Orange",
+    "Mosaic Red",
+    "Mosaic White",
+    "Orange",
+    "Silver"
+  ],
+  "sectionsReport": [
+    {
+      "section": "Autographs Fast Break",
+      "category": "autographs-fast-break",
+      "parallel": "",
+      "cards": 95,
+      "auto": 95,
+      "printRun": 0
+    },
+    {
+      "section": "Autographs Fast Break Black",
+      "category": "autographs-fast-break",
+      "parallel": "Black",
+      "cards": 98,
+      "auto": 98,
+      "printRun": 98
+    },
+    {
+      "section": "Autographs Fast Break Gold",
+      "category": "autographs-fast-break",
+      "parallel": "Gold",
+      "cards": 97,
+      "auto": 97,
+      "printRun": 97
+    },
+    {
+      "section": "Autographs Mosaic",
+      "category": "autographs-mosaic",
+      "parallel": "",
+      "cards": 57,
+      "auto": 57,
+      "printRun": 0
+    },
+    {
+      "section": "Autographs Mosaic Black",
+      "category": "autographs-mosaic",
+      "parallel": "Black",
+      "cards": 59,
+      "auto": 59,
+      "printRun": 59
+    },
+    {
+      "section": "Autographs Mosaic Choice Black Gold",
+      "category": "autographs-mosaic",
+      "parallel": "Choice Black Gold",
+      "cards": 59,
+      "auto": 59,
+      "printRun": 59
+    },
+    {
+      "section": "Autographs Mosaic Choice Fusion Red",
+      "category": "autographs-mosaic",
+      "parallel": "Choice Fusion Red",
+      "cards": 58,
+      "auto": 58,
+      "printRun": 0
+    },
+    {
+      "section": "Autographs Mosaic Gold",
+      "category": "autographs-mosaic",
+      "parallel": "Gold",
+      "cards": 58,
+      "auto": 58,
+      "printRun": 58
+    },
+    {
+      "section": "Base",
+      "category": "base",
+      "parallel": "",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame",
+      "category": "base-hall-of-fame",
+      "parallel": "",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Black",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Black",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Blue",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Blue",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Blue Fluorescent",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Camo Pink",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Camo Pink",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Choice Black Gold",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Choice Black Gold",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Choice Fusion Red",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Choice Fusion Red",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Choice Nebula",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Choice Nebula",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Choice Peacock",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Choice Peacock",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Fast Break Black",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Fast Break Black",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Fast Break Blue",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Fast Break Blue",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Fast Break Gold",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Fast Break Gold",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Fast Break Pink",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Fast Break Pink",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Fast Break Purple",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Fast Break Purple",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Fast Break Silver",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Fast Break Silver",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Genesis",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Genesi",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Gold",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Gold",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Green",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Green",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Green Swirl",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Green Swirl",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Orange Fluorescent",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Pink Fluorescent",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Pink Swirl",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Pink Swirl",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Purple",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Purple",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Reactive Blue",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Reactive Orange",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Reactive Orange",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic Red",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic Red",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Hall of Fame Mosaic White",
+      "category": "base-hall-of-fame",
+      "parallel": "Mosaic White",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Base Hall of Fame Silver",
+      "category": "base-hall-of-fame",
+      "parallel": "Silver",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic",
+      "category": "base",
+      "parallel": "Mosaic",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic Black",
+      "category": "base",
+      "parallel": "Mosaic Black",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Blue",
+      "category": "base",
+      "parallel": "Mosaic Blue",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Blue Fluorescent",
+      "category": "base",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Camo Pink",
+      "category": "base",
+      "parallel": "Mosaic Camo Pink",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic Choice Black Gold",
+      "category": "base",
+      "parallel": "Mosaic Choice Black Gold",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Choice Fusion Red",
+      "category": "base",
+      "parallel": "Mosaic Choice Fusion Red",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Choice Nebula",
+      "category": "base",
+      "parallel": "Mosaic Choice Nebula",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Choice Peacock",
+      "category": "base",
+      "parallel": "Mosaic Choice Peacock",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic Fast Break Black",
+      "category": "base",
+      "parallel": "Mosaic Fast Break Black",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Fast Break Blue",
+      "category": "base",
+      "parallel": "Mosaic Fast Break Blue",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Fast Break Gold",
+      "category": "base",
+      "parallel": "Mosaic Fast Break Gold",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Fast Break Pink",
+      "category": "base",
+      "parallel": "Mosaic Fast Break Pink",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Fast Break Purple",
+      "category": "base",
+      "parallel": "Mosaic Fast Break Purple",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Fast Break Silver",
+      "category": "base",
+      "parallel": "Mosaic Fast Break Silver",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic Genesis",
+      "category": "base",
+      "parallel": "Mosaic Genesi",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic Gold",
+      "category": "base",
+      "parallel": "Mosaic Gold",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Green",
+      "category": "base",
+      "parallel": "Mosaic Green",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic Green Swirl",
+      "category": "base",
+      "parallel": "Mosaic Green Swirl",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Orange Fluorescent",
+      "category": "base",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Pink Flourescent",
+      "category": "base",
+      "parallel": "Mosaic Pink Flourescent",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Pink Swirl",
+      "category": "base",
+      "parallel": "Mosaic Pink Swirl",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Purple",
+      "category": "base",
+      "parallel": "Mosaic Purple",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base Mosaic Reactive Blue",
+      "category": "base",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic Reactive Orange",
+      "category": "base",
+      "parallel": "Mosaic Reactive Orange",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic Red",
+      "category": "base",
+      "parallel": "Mosaic Red",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Mosaic White",
+      "category": "base",
+      "parallel": "Mosaic White",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 200
+    },
+    {
+      "section": "Base MVPs",
+      "category": "base-mvp",
+      "parallel": "",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic",
+      "category": "base-mvp",
+      "parallel": "Mosaic",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic Black",
+      "category": "base-mvp",
+      "parallel": "Mosaic Black",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Blue",
+      "category": "base-mvp",
+      "parallel": "Mosaic Blue",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Blue Fluorescent",
+      "category": "base-mvp",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Camo Pink",
+      "category": "base-mvp",
+      "parallel": "Mosaic Camo Pink",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic Choice Black Gold",
+      "category": "base-mvp",
+      "parallel": "Mosaic Choice Black Gold",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Choice Fusion Red",
+      "category": "base-mvp",
+      "parallel": "Mosaic Choice Fusion Red",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Choice Nebula",
+      "category": "base-mvp",
+      "parallel": "Mosaic Choice Nebula",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Choice Peacock",
+      "category": "base-mvp",
+      "parallel": "Mosaic Choice Peacock",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic Fast Break Black",
+      "category": "base-mvp",
+      "parallel": "Mosaic Fast Break Black",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Fast Break Blue",
+      "category": "base-mvp",
+      "parallel": "Mosaic Fast Break Blue",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Fast Break Gold",
+      "category": "base-mvp",
+      "parallel": "Mosaic Fast Break Gold",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Fast Break Pink",
+      "category": "base-mvp",
+      "parallel": "Mosaic Fast Break Pink",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Fast Break Purple",
+      "category": "base-mvp",
+      "parallel": "Mosaic Fast Break Purple",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Fast Break Silver",
+      "category": "base-mvp",
+      "parallel": "Mosaic Fast Break Silver",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic Genesis",
+      "category": "base-mvp",
+      "parallel": "Mosaic Genesis",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic Gold",
+      "category": "base-mvp",
+      "parallel": "Mosaic Gold",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Green",
+      "category": "base-mvp",
+      "parallel": "Mosaic Green",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic Green Swirl",
+      "category": "base-mvp",
+      "parallel": "Mosaic Green Swirl",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Orange Fluorescent",
+      "category": "base-mvp",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Pink Fluorescent",
+      "category": "base-mvp",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Pink Swirl",
+      "category": "base-mvp",
+      "parallel": "Mosaic Pink Swirl",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Purple",
+      "category": "base-mvp",
+      "parallel": "Mosaic Purple",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Mosaic Reactive Blue",
+      "category": "base-mvp",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic Reactive Orange",
+      "category": "base-mvp",
+      "parallel": "Mosaic Reactive Orange",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic Red",
+      "category": "base-mvp",
+      "parallel": "Mosaic Red",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base MVPs Mosaic White",
+      "category": "base-mvp",
+      "parallel": "Mosaic White",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 5
+    },
+    {
+      "section": "Base MVPs Silver",
+      "category": "base-mvp",
+      "parallel": "Silver",
+      "cards": 5,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut",
+      "category": "base-nba-debut",
+      "parallel": "",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic Black",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Black",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Blue",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Blue",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Blue Fluorescent",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Camo Pink",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Camo Pink",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic Choice Black Gold",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Choice Black Gold",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Choice Fusion Red",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Choice Fusion Red",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Choice Nebula",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Choice Nebula",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Choice Peacock",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Choice Peacock",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic Fast Break Black",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Fast Break Black",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Fast Break Blue",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Fast Break Blue",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Fast Break Gold",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Fast Break Gold",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Fast Break Pink",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Fast Break Pink",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Fast Break Purple",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Fast Break Purple",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Fast Break Silver",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Fast Break Silver",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic Genesis",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Genesi",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic Gold",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Gold",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Green",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Green",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic Green Swirl",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Green Swirl",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Orange Fluorescent",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Pink Fluorescent",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Pink Swirl",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Pink Swirl",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Purple",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Purple",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Mosaic Reactive Blue",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic Reactive Orange",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Reactive Orange",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic Red",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic Red",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base NBA Debut Mosaic White",
+      "category": "base-nba-debut",
+      "parallel": "Mosaic White",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Base NBA Debut Silver",
+      "category": "base-nba-debut",
+      "parallel": "Silver",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies",
+      "category": "base-rookie",
+      "parallel": "",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic",
+      "category": "base-rookie",
+      "parallel": "Mosaic",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic Black",
+      "category": "base-rookie",
+      "parallel": "Mosaic Black",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Blue",
+      "category": "base-rookie",
+      "parallel": "Mosaic Blue",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Blue Fluorescent",
+      "category": "base-rookie",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Camo Pink",
+      "category": "base-rookie",
+      "parallel": "Mosaic Camo Pink",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic Choice Black Gold",
+      "category": "base-rookie",
+      "parallel": "Mosaic Choice Black Gold",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Choice Fusion Red",
+      "category": "base-rookie",
+      "parallel": "Mosaic Choice Fusion Red",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Choice Nebula",
+      "category": "base-rookie",
+      "parallel": "Mosaic Choice Nebula",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Choice Peacock",
+      "category": "base-rookie",
+      "parallel": "Mosaic Choice Peacock",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic Choice Red and Green",
+      "category": "base-rookie",
+      "parallel": "Mosaic Choice Red and Green",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic Fast Break Black",
+      "category": "base-rookie",
+      "parallel": "Mosaic Fast Break Black",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Fast Break Blue",
+      "category": "base-rookie",
+      "parallel": "Mosaic Fast Break Blue",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Fast Break Gold",
+      "category": "base-rookie",
+      "parallel": "Mosaic Fast Break Gold",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Fast Break Pink",
+      "category": "base-rookie",
+      "parallel": "Mosaic Fast Break Pink",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Fast Break Purple",
+      "category": "base-rookie",
+      "parallel": "Mosaic Fast Break Purple",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Fast Break Silver",
+      "category": "base-rookie",
+      "parallel": "Mosaic Fast Break Silver",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic Genesis",
+      "category": "base-rookie",
+      "parallel": "Mosaic Genesis",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic Gold",
+      "category": "base-rookie",
+      "parallel": "Mosaic Gold",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Green",
+      "category": "base-rookie",
+      "parallel": "Mosaic Green",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic Green Swirl",
+      "category": "base-rookie",
+      "parallel": "Mosaic Green Swirl",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Orange Fluorescent",
+      "category": "base-rookie",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Pink Fluorescent",
+      "category": "base-rookie",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Pink Swirl",
+      "category": "base-rookie",
+      "parallel": "Mosaic Pink Swirl",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Purple",
+      "category": "base-rookie",
+      "parallel": "Mosaic Purple",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Mosaic Reactive Blue",
+      "category": "base-rookie",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic Reactive Orange",
+      "category": "base-rookie",
+      "parallel": "Mosaic Reactive Orange",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic Red",
+      "category": "base-rookie",
+      "parallel": "Mosaic Red",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Rookies Mosaic White",
+      "category": "base-rookie",
+      "parallel": "Mosaic White",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 50
+    },
+    {
+      "section": "Base Rookies Silver",
+      "category": "base-rookie",
+      "parallel": "Silver",
+      "cards": 50,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base Silver",
+      "category": "base",
+      "parallel": "Silver",
+      "cards": 200,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball",
+      "category": "base-usa-basketball",
+      "parallel": "",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball  Mosaic Fast Break Purple",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Fast Break Purple",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball Mosaic Black",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Black",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Blue",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Blue",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Blue Fluorescent",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Camo Pink",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Camo Pink",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball Mosaic Choice Black Gold",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Choice Black Gold",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Choice Fusion Red",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Choice Fusion Red",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Choice Nebula",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Choice Nebula",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Choice Peacock",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Choice Peacock",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball Mosaic Fast Break Black",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Fast Break Black",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Fast Break Blue",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Fast Break Blue",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Fast Break Gold",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Fast Break Gold",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Fast Break Pink",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Fast Break Pink",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Fast Break Silver",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Fast Break Silver",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball Mosaic Genesis",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Genesi",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball Mosaic Gold",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Gold",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Green",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Green",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball Mosaic Green Swirl",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Green Swirl",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Orange Fluorescent",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Pink Fluorescent",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Pink Swirl",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Pink Swirl",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Purple",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Purple",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Mosaic Reactive Blue",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball Mosaic Reactive Orange",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Reactive Orange",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball Mosaic Red",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic Red",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Base USA Basketball Mosaic White",
+      "category": "base-usa-basketball",
+      "parallel": "Mosaic White",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Base USA Basketball Silver",
+      "category": "base-usa-basketball",
+      "parallel": "Silver",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Blue Chips",
+      "category": "blue-chips",
+      "parallel": "",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Blue Chips Fast Break Silver",
+      "category": "blue-chips",
+      "parallel": "Fast Break Silver",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Blue Chips Mosaic",
+      "category": "blue-chips",
+      "parallel": "Mosaic",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Blue Chips Mosaic Black",
+      "category": "blue-chips",
+      "parallel": "Mosaic Black",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Blue Chips Mosaic Gold",
+      "category": "blue-chips",
+      "parallel": "Mosaic Gold",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Blue Chips Mosaic White",
+      "category": "blue-chips",
+      "parallel": "Mosaic White",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Center Stage",
+      "category": "center-stage",
+      "parallel": "",
+      "cards": 30,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Give and Go",
+      "category": "give-and-go",
+      "parallel": "",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Give and Go Mosaic",
+      "category": "give-and-go",
+      "parallel": "Mosaic",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Give and Go Mosaic Blue Fluorescent",
+      "category": "give-and-go",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Give and Go Mosaic Green",
+      "category": "give-and-go",
+      "parallel": "Mosaic Green",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Give and Go Mosaic Orange Fluorescent",
+      "category": "give-and-go",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Give and Go Mosaic Pink Fluorescent",
+      "category": "give-and-go",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Give and Go Mosaic Reactive Blue",
+      "category": "give-and-go",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 15
+    },
+    {
+      "section": "Got Game?",
+      "category": "got-game",
+      "parallel": "",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Got Game? Mosaic",
+      "category": "got-game",
+      "parallel": "Mosaic",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Got Game? Mosaic Blue Fluorescent",
+      "category": "got-game",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 25
+    },
+    {
+      "section": "Got Game? Mosaic Green",
+      "category": "got-game",
+      "parallel": "Mosaic Green",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Got Game? Mosaic Orange Fluorescent",
+      "category": "got-game",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 25
+    },
+    {
+      "section": "Got Game? Mosaic Pink Fluorescent",
+      "category": "got-game",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 25
+    },
+    {
+      "section": "Got Game? Mosaic Reactive Blue",
+      "category": "got-game",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 25
+    },
+    {
+      "section": "In It to Win It",
+      "category": "in-it-to-win-it",
+      "parallel": "",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "International Men of Mastery",
+      "category": "international-men-of-mastery",
+      "parallel": "",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "International Men of Mastery Fast Break Silver",
+      "category": "international-men-of-mastery",
+      "parallel": "Fast Break Silver",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "International Men of Mastery Mosaic",
+      "category": "international-men-of-mastery",
+      "parallel": "Mosaic",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "International Men of Mastery Mosaic Black",
+      "category": "international-men-of-mastery",
+      "parallel": "Mosaic Black",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "International Men of Mastery Mosaic Gold",
+      "category": "international-men-of-mastery",
+      "parallel": "Mosaic Gold",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "International Men of Mastery Mosaic White",
+      "category": "international-men-of-mastery",
+      "parallel": "Mosaic White",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Introductions",
+      "category": "introductions",
+      "parallel": "",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Introductions Fast Break Silver",
+      "category": "introductions",
+      "parallel": "Fast Break Silver",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Introductions Mosaic",
+      "category": "introductions",
+      "parallel": "Mosaic",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Introductions Mosaic Black",
+      "category": "introductions",
+      "parallel": "Mosaic Black",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Introductions Mosaic Gold",
+      "category": "introductions",
+      "parallel": "Mosaic Gold",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Introductions Mosaic White",
+      "category": "introductions",
+      "parallel": "Mosaic White",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 10
+    },
+    {
+      "section": "Jam Masters",
+      "category": "jam-masters",
+      "parallel": "",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Jam Masters Mosaic",
+      "category": "jam-masters",
+      "parallel": "Mosaic",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Jam Masters Mosaic Blue Fluorescent",
+      "category": "jam-masters",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Jam Masters Mosaic Green",
+      "category": "jam-masters",
+      "parallel": "Mosaic Green",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Jam Masters Mosaic Orange Fluorescent",
+      "category": "jam-masters",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Jam Masters Mosaic Pink Fluorescent",
+      "category": "jam-masters",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Jam Masters Mosaic Reactive Blue",
+      "category": "jam-masters",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Montage",
+      "category": "montage",
+      "parallel": "",
+      "cards": 30,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Montage Fast Break Silver",
+      "category": "montage",
+      "parallel": "Fast Break Silver",
+      "cards": 30,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Montage Mosaic",
+      "category": "montage",
+      "parallel": "Mosaic",
+      "cards": 30,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Montage Mosaic Black",
+      "category": "montage",
+      "parallel": "Mosaic Black",
+      "cards": 30,
+      "auto": 0,
+      "printRun": 30
+    },
+    {
+      "section": "Montage Mosaic Gold",
+      "category": "montage",
+      "parallel": "Mosaic Gold",
+      "cards": 30,
+      "auto": 0,
+      "printRun": 30
+    },
+    {
+      "section": "Montage Mosaic White",
+      "category": "montage",
+      "parallel": "Mosaic White",
+      "cards": 30,
+      "auto": 0,
+      "printRun": 30
+    },
+    {
+      "section": "Old School",
+      "category": "old-school",
+      "parallel": "",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Old School Mosaic",
+      "category": "old-school",
+      "parallel": "Mosaic",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Old School Mosaic Blue Fluorescent",
+      "category": "old-school",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Old School Mosaic Green",
+      "category": "old-school",
+      "parallel": "Mosaic Green",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Old School Mosaic Orange Fluorescent",
+      "category": "old-school",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Old School Mosaic Pink Fluorescent",
+      "category": "old-school",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Old School Mosaic Reactive Blue",
+      "category": "old-school",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Overdrive",
+      "category": "overdrive",
+      "parallel": "",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Rookie Autographs Mosaic",
+      "category": "rookie-autographs-mosaic",
+      "parallel": "",
+      "cards": 40,
+      "auto": 40,
+      "printRun": 0
+    },
+    {
+      "section": "Rookie Autographs Mosaic Black",
+      "category": "rookie-autographs-mosaic",
+      "parallel": "Black",
+      "cards": 40,
+      "auto": 40,
+      "printRun": 40
+    },
+    {
+      "section": "Rookie Autographs Mosaic Choice Black Gold",
+      "category": "rookie-autographs-mosaic",
+      "parallel": "Choice Black Gold",
+      "cards": 39,
+      "auto": 39,
+      "printRun": 39
+    },
+    {
+      "section": "Rookie Autographs Mosaic Choice Fusion Red",
+      "category": "rookie-autographs-mosaic",
+      "parallel": "Choice Fusion Red",
+      "cards": 39,
+      "auto": 39,
+      "printRun": 0
+    },
+    {
+      "section": "Rookie Autographs Mosaic Gold",
+      "category": "rookie-autographs-mosaic",
+      "parallel": "Gold",
+      "cards": 40,
+      "auto": 40,
+      "printRun": 40
+    },
+    {
+      "section": "Rookie Scripts",
+      "category": "rookie-scripts",
+      "parallel": "",
+      "cards": 38,
+      "auto": 38,
+      "printRun": 0
+    },
+    {
+      "section": "Rookie Scripts Gold",
+      "category": "rookie-scripts",
+      "parallel": "Gold",
+      "cards": 39,
+      "auto": 39,
+      "printRun": 39
+    },
+    {
+      "section": "Rookie Scripts Orange",
+      "category": "rookie-scripts",
+      "parallel": "Orange",
+      "cards": 39,
+      "auto": 39,
+      "printRun": 0
+    },
+    {
+      "section": "Rookie Variations",
+      "category": "rookie-variations",
+      "parallel": "",
+      "cards": 14,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Rookie Variations Fast Break",
+      "category": "rookie-variations",
+      "parallel": "Fast Break",
+      "cards": 14,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Scripts",
+      "category": "scripts",
+      "parallel": "",
+      "cards": 51,
+      "auto": 51,
+      "printRun": 0
+    },
+    {
+      "section": "Scripts Gold",
+      "category": "scripts",
+      "parallel": "Gold",
+      "cards": 53,
+      "auto": 53,
+      "printRun": 53
+    },
+    {
+      "section": "Scripts Orange",
+      "category": "scripts",
+      "parallel": "Orange",
+      "cards": 49,
+      "auto": 49,
+      "printRun": 0
+    },
+    {
+      "section": "Stained Glass",
+      "category": "stained-glass",
+      "parallel": "",
+      "cards": 10,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Stare Masters",
+      "category": "stare-masters",
+      "parallel": "",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Stare Masters Fast Break Silver",
+      "category": "stare-masters",
+      "parallel": "Fast Break Silver",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Stare Masters Mosaic",
+      "category": "stare-masters",
+      "parallel": "Mosaic",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Stare Masters Mosaic Black",
+      "category": "stare-masters",
+      "parallel": "Mosaic Black",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 25
+    },
+    {
+      "section": "Stare Masters Mosaic Gold",
+      "category": "stare-masters",
+      "parallel": "Mosaic Gold",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 25
+    },
+    {
+      "section": "Stare Masters Mosaic White",
+      "category": "stare-masters",
+      "parallel": "Mosaic White",
+      "cards": 25,
+      "auto": 0,
+      "printRun": 25
+    },
+    {
+      "section": "Swagger",
+      "category": "swagger",
+      "parallel": "",
+      "cards": 15,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Will to Win",
+      "category": "will-to-win",
+      "parallel": "",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Will to Win Mosaic",
+      "category": "will-to-win",
+      "parallel": "Mosaic",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Will to Win Mosaic Blue Fluorescent",
+      "category": "will-to-win",
+      "parallel": "Mosaic Blue Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Will to Win Mosaic Green",
+      "category": "will-to-win",
+      "parallel": "Mosaic Green",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 0
+    },
+    {
+      "section": "Will to Win Mosaic Orange Fluorescent",
+      "category": "will-to-win",
+      "parallel": "Mosaic Orange Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Will to Win Mosaic Pink Fluorescent",
+      "category": "will-to-win",
+      "parallel": "Mosaic Pink Fluorescent",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    },
+    {
+      "section": "Will to Win Mosaic Reactive Blue",
+      "category": "will-to-win",
+      "parallel": "Mosaic Reactive Blue",
+      "cards": 20,
+      "auto": 0,
+      "printRun": 20
+    }
+  ]
+}

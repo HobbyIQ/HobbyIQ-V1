@@ -1,0 +1,560 @@
+/* HobbyIQ web design system — pairs with iOS/HobbyIQ/DesignSystem/
+ * HobbyIQTheme.swift + HobbyIQTokens.generated.swift.
+ *
+ * Since 2026-08-05, every --hiq-* value lives in design/tokens.json.
+ * `tokens.generated.css` (imported below) declares them all; the legacy
+ * --color-* alias layer here just remaps to those tokens so older
+ * arbitrary-value calls like text-[color:var(--color-muted)] keep
+ * rendering. New code should reference --hiq-* directly.
+ *
+ * To adjust a color/spacing/radius/typography value: edit
+ * design/tokens.json, then `node design/gen-tokens.mjs`. Never edit
+ * tokens.generated.css by hand.
+ */
+
+@import "tailwindcss";
+@import "./tokens.generated.css";
+
+@theme {
+  /* Legacy --color-* alias layer — remaps to the generated --hiq-* tokens
+   * (which live in tokens.generated.css). Keeps Tailwind arbitrary-value
+   * calls like text-[color:var(--color-muted)] working. New code should
+   * reference --hiq-* directly. */
+  --color-bg:              var(--hiq-app-background);
+  --color-bg-deep:         var(--hiq-deep-navy);
+  --color-bg-card:         var(--hiq-card-navy);
+  --color-bg-elevated:     var(--hiq-slate-gray);
+  --color-border:          var(--hiq-border);
+  --color-border-soft:     var(--hiq-soft-border);
+
+  --color-accent:          var(--hiq-electric-blue);
+  --color-accent-bright:   var(--hiq-bright-blue);
+
+  --color-positive:         var(--hiq-hobby-green);
+  --color-positive-bright:  var(--hiq-bright-green);
+  --color-positive-success: var(--hiq-success-green);
+  --color-success:          var(--hiq-success-green);
+
+  --color-muted:           var(--hiq-muted-text);
+  --color-foreground:      var(--hiq-pure-white);
+
+  --color-warning:         var(--hiq-warning);
+  --color-danger:          var(--hiq-danger);
+
+  /* Fonts (Next.js-injected Geist bindings; kept web-only). */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Non-token values that don't have iOS analogues — fonts + motion. */
+:root {
+  --hiq-font-rounded: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --hiq-font-body:    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --duration-press:   120ms;
+}
+/* Backwards-compat aliases for pre-rename var names still used in older CSS. */
+:root {
+  --hiq-app-bg:    var(--hiq-app-background);
+  --hiq-screen-pad: var(--hiq-space-screen-pad);
+  --hiq-card-pad:   var(--hiq-space-card-pad);
+}
+
+/* ─── Base ──────────────────────────────────────────────────────── */
+
+html {
+  background: var(--hiq-app-bg);
+  color: var(--hiq-pure-white);
+  min-height: 100%;
+  /* CF-DARK-COLOR-SCHEME (Drew, 2026-08-10). Tells the browser to
+   * render OS-supplied controls (select dropdown options, date pickers,
+   * scrollbars, autofill styles) in dark theme. Without this, <select>
+   * options render with light-scheme system defaults — on macOS Chrome
+   * that meant white text on white background = invisible dropdown
+   * items on pages like /app/ebay (import days selector). */
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--hiq-pure-white);
+  font-family: var(--hiq-font-body);
+  /* Layered radial + linear per spec: dead-center soft blue → top blue
+   * plume → diagonal app-bg → deep-navy midpoint. */
+  background:
+    radial-gradient(circle at 50% 50%, rgba(61,169,255,0.18) 0%, transparent 60%),
+    radial-gradient(circle at 50% 0%, rgba(30,144,255,0.34) 0%, rgba(30,144,255,0.08) 20%, transparent 55%),
+    linear-gradient(135deg, #06101D 0%, #0B1424 50%, #06101D 100%);
+  background-attachment: fixed;
+}
+
+/* ─── Typography scale ───────────────────────────────────────────
+ * Class definitions (.hiq-hero, .hiq-title, …) live in
+ * tokens.generated.css — one source of truth with iOS Typography.
+ * Caption/caption-emph muted-text color kept here since it's a
+ * web-only presentation choice, not part of the shared spec. */
+.hiq-caption      { color: var(--hiq-muted-text); }
+.hiq-caption-emph { color: var(--hiq-muted-text); }
+
+/* Uppercase section header — blue hairline · TITLE · blue hairline */
+.hiq-section-header {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--hiq-muted-text);
+  font: 700 13px var(--hiq-font-body);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.hiq-section-header::before,
+.hiq-section-header::after {
+  content: ""; flex: 1; height: 1px; background: rgba(30,144,255,0.25);
+}
+
+/* ─── Signature glow (used behind the marketing hero) ─────────── */
+
+.hiq-glow-top {
+  position: relative;
+  isolation: isolate;
+}
+.hiq-glow-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at top, rgba(30, 144, 255, 0.34) 0%, rgba(30, 144, 255, 0.08) 30%, transparent 70%);
+  z-index: -1;
+}
+
+/* Wordmark "IQ" — green portion of the HobbyIQ lockup.
+ * `.hiq-hero-stroke` is the legacy class name; both are kept so
+ * existing components render correctly regardless of which they use. */
+.hiq-hero-stroke,
+.hiq-wordmark-iq {
+  color: var(--hiq-hobby-green);
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+.hiq-wordmark { color: var(--hiq-pure-white); }
+
+/* ─── Tiles / cards ─────────────────────────────────────────────
+
+   Level A — primary tile (28px radius, 2px gradient border, deep shadow)
+   Level B — nested/group tile (70% fill, 1.6px border, softer shadow)
+   Level C — signal-tinted row (inside a group card)
+   Flat    — compact list cell without the gradient border
+*/
+
+.hiq-card {
+  position: relative;
+  background: var(--hiq-card-navy);
+  border: none;
+  border-radius: var(--hiq-radius-xl);
+  padding: var(--hiq-card-pad);
+  box-shadow: 0 10px 18px rgba(30,144,255,0.18);
+}
+.hiq-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--hiq-brand-gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hiq-group-card {
+  position: relative;
+  background: rgba(16,27,45,0.7);
+  border: none;
+  border-radius: var(--hiq-radius-xl);
+  padding: var(--hiq-space-md);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+.hiq-group-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.6px;
+  background: var(--hiq-brand-gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hiq-row-positive { background: rgba(124,255,114,0.08); border: 1px solid rgba(124,255,114,0.18); border-radius: var(--hiq-radius-md); }
+.hiq-row-negative { background: rgba(255,59,48,0.08);  border: 1px solid rgba(255,59,48,0.18);  border-radius: var(--hiq-radius-md); }
+.hiq-row-neutral  { background: rgba(196,205,217,0.08); border: 1px solid rgba(196,205,217,0.18); border-radius: var(--hiq-radius-md); }
+
+.hiq-tile-flat {
+  background: rgba(16,27,45,0.55);
+  border: 1px solid rgba(42,51,68,0.35);
+  border-radius: var(--hiq-radius-md);
+  padding: 12px;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────── */
+
+.hiq-btn,
+.hiq-btn-primary,
+.hiq-btn-secondary,
+.hiq-btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 24px;
+  font: 600 16px var(--hiq-font-body);
+  border-radius: var(--hiq-radius-md);
+  cursor: pointer;
+  transition: filter 120ms ease-in-out, transform 120ms ease-in-out, background 120ms ease-in-out;
+  text-decoration: none;
+  line-height: 1;
+}
+.hiq-btn:active,
+.hiq-btn-primary:active,
+.hiq-btn-secondary:active,
+.hiq-btn-ghost:active {
+  transform: translateY(1px);
+}
+
+.hiq-btn-primary {
+  background: var(--hiq-electric-blue);
+  color: var(--hiq-pure-white);
+  border: 1.6px solid rgba(30,144,255,0.45);
+  box-shadow: 0 8px 14px rgba(30,144,255,0.34);
+}
+.hiq-btn-primary:hover { filter: brightness(1.08); }
+
+.hiq-btn-secondary {
+  background: rgba(30,144,255,0.12);
+  color: var(--hiq-pure-white);
+  border: 1.6px solid var(--hiq-electric-blue);
+}
+.hiq-btn-secondary:hover { background: rgba(30,144,255,0.20); }
+
+.hiq-btn-ghost {
+  background: rgba(30,144,255,0.12);
+  color: var(--hiq-electric-blue);
+  border: 1.6px solid rgba(30,144,255,0.45);
+}
+.hiq-btn-ghost:hover { background: rgba(30,144,255,0.20); }
+
+/* ─── Badge / pill ─────────────────────────────────────────── */
+
+.hiq-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--hiq-radius-pill);
+  font: 700 12px var(--hiq-font-body);
+  letter-spacing: 0.3px;
+  font-variant-numeric: tabular-nums;
+}
+.hiq-badge--positive { color: var(--hiq-hobby-green);   background: rgba(124,255,114,0.14); border: 1px solid rgba(124,255,114,0.35); }
+.hiq-badge--negative { color: var(--hiq-danger);        background: rgba(255,59,48,0.14);  border: 1px solid rgba(255,59,48,0.35); }
+.hiq-badge--neutral  { color: var(--hiq-muted-text);    background: rgba(196,205,217,0.14); border: 1px solid rgba(196,205,217,0.35); }
+.hiq-badge--brand    { color: var(--hiq-electric-blue); background: rgba(30,144,255,0.12); border: 1px solid rgba(30,144,255,0.35); }
+.hiq-badge--warning  { color: var(--hiq-warning);       background: rgba(255,165,0,0.14);  border: 1px solid rgba(255,165,0,0.35); }
+
+/* ─── Search bar ───────────────────────────────────────────── */
+
+.hiq-search {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 18px;
+  background: var(--hiq-card-navy);
+  border-radius: var(--hiq-radius-lg);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.hiq-search::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3.5px;
+  background: var(--hiq-brand-gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+.hiq-search input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--hiq-pure-white);
+  font: 400 16px var(--hiq-font-body);
+}
+.hiq-search input::placeholder { color: var(--hiq-muted-text); }
+.hiq-search .icon-search { color: var(--hiq-muted-text); }
+.hiq-search .icon-mic    { color: var(--hiq-hobby-green); }
+.hiq-search .icon-mic--active { color: var(--hiq-danger); }
+.hiq-search .icon-filter { color: var(--hiq-electric-blue); }
+
+/* ─── Avatar / monogram ───────────────────────────────────── */
+
+.hiq-avatar {
+  width: 40px; height: 40px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(42,51,68,0.35);
+  border: 1.6px solid rgba(30,144,255,0.35);
+  color: var(--hiq-pure-white);
+  font: 700 15px var(--hiq-font-rounded);
+  box-shadow: 0 3px 6px var(--hiq-shadow);
+}
+
+/* ─── Stat card recipe ───────────────────────────────────── */
+
+.hiq-stat-card {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.hiq-stat-card .stat-value--positive { color: var(--hiq-hobby-green); }
+.hiq-stat-card .stat-value--negative { color: var(--hiq-danger); }
+.hiq-stat-card .stat-value--neutral  { color: var(--hiq-electric-blue); }
+.hiq-stat-card .stat-icon {
+  width: 30px; height: 30px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--hiq-hobby-green);
+  background: rgba(124,255,114,0.16);
+}
+
+/* ─── Landing hero: logo + eyebrow pill + live ticker ────
+ *
+ * Drew, 2026-08-05. Logo drops in above the pill; pill upgraded from
+ * a flat colored capsule to a subtle gradient-border + inner-glow
+ * treatment with a pulsing dot. Live ticker uses `.hiq-live-dot` +
+ * `.hiq-count` (tabular numerics, no layout jitter as digits change).
+ */
+
+.hiq-hero-logo {
+  /* Subtle glow behind the mark so the wordmark reads on the dark hero
+     background without needing a light backdrop. */
+  filter: drop-shadow(0 6px 14px rgba(30, 144, 255, 0.32));
+}
+
+.hiq-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 999px;
+  font: 600 12px var(--hiq-font-rounded);
+  letter-spacing: 0.02em;
+  color: var(--hiq-hobby-green);
+  background:
+    linear-gradient(var(--hiq-card-navy), var(--hiq-card-navy)) padding-box,
+    var(--hiq-brand-gradient) border-box;
+  border: 1.5px solid transparent;
+  box-shadow:
+    0 0 0 1px rgba(124, 255, 114, 0.08),
+    0 4px 12px rgba(124, 255, 114, 0.18),
+    0 0 22px rgba(30, 144, 255, 0.22);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.hiq-eyebrow-pill:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(124, 255, 114, 0.14),
+    0 6px 18px rgba(124, 255, 114, 0.28),
+    0 0 32px rgba(30, 144, 255, 0.32);
+}
+.hiq-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--hiq-hobby-green);
+  box-shadow: 0 0 0 4px rgba(124, 255, 114, 0.18);
+  animation: hiq-pulse 1.8s ease-in-out infinite;
+}
+.hiq-eyebrow-text { white-space: nowrap; }
+
+@keyframes hiq-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(124, 255, 114, 0.18); }
+  50%      { box-shadow: 0 0 0 8px rgba(124, 255, 114, 0.06); }
+}
+
+/* Live-data indicator used on the stats strip footer. */
+.hiq-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 700 10px var(--hiq-font-rounded);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hiq-hobby-green);
+  background: rgba(124, 255, 114, 0.10);
+  border: 1px solid rgba(124, 255, 114, 0.28);
+}
+.hiq-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hiq-hobby-green);
+  box-shadow: 0 0 6px rgba(124, 255, 114, 0.9);
+  animation: hiq-pulse-tight 1.4s ease-in-out infinite;
+}
+@keyframes hiq-pulse-tight {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+/* Tabular numerics + a soft flash when a digit changes. Applied to
+   the counter <span> in LiveStatsStrip. */
+.hiq-count {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ─── Sparkline ─────────────────────────────────────────── */
+
+.hiq-sparkline-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(124,255,114,0.12);
+  margin-top: 6px;
+}
+.hiq-sparkline-track--negative {
+  background: rgba(30,144,255,0.12);
+}
+
+/* ─── Modal / popup ─────────────────────────────────────── */
+
+.hiq-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+}
+.hiq-modal {
+  position: relative;
+  max-width: 360px;
+  background: var(--hiq-card-navy);
+  border-radius: var(--hiq-radius-xl);
+  padding: var(--hiq-card-pad);
+  box-shadow: 0 10px 20px rgba(30,144,255,0.22);
+}
+.hiq-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--hiq-brand-gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ─── Calendar picker (CF-CALENDAR-INPUT) ────────────────────
+ *
+ * Popover-style month calendar used by the purchase-date field on
+ * add / edit card modals. Design goal: feels like a real, tap-friendly
+ * calendar unfolding from the field, not the tiny OS date picker.
+ */
+.hiq-cal-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  min-width: 300px;
+  padding: 12px;
+  background: var(--color-bg-card, #101b2d);
+  border: 1px solid var(--color-border, #22304a);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  color: var(--color-text, #e8eef6);
+  font: 14px/1.4 var(--hiq-font-rounded, system-ui);
+}
+.hiq-cal-header {
+  display: grid;
+  grid-template-columns: 32px 1fr 32px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.hiq-cal-nav {
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--color-text, #e8eef6);
+  font: 700 20px/1 var(--hiq-font-rounded, system-ui);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.hiq-cal-nav:hover { background: rgba(255, 255, 255, 0.06); }
+.hiq-cal-title {
+  text-align: center;
+  font: 600 14px/1 var(--hiq-font-rounded, system-ui);
+  letter-spacing: 0.02em;
+}
+.hiq-cal-weekgrid,
+.hiq-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.hiq-cal-weekhead {
+  text-align: center;
+  font: 600 10px var(--hiq-font-rounded, system-ui);
+  color: var(--color-muted, #8a97ab);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 0;
+}
+.hiq-cal-day {
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--color-text, #e8eef6);
+  font: 500 13px var(--hiq-font-rounded, system-ui);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.hiq-cal-day:hover:not(:disabled) { background: rgba(30, 144, 255, 0.15); }
+.hiq-cal-day--dim { color: rgba(138, 151, 171, 0.55); }
+.hiq-cal-day--today {
+  outline: 1px solid var(--color-accent, #4a9eff);
+  outline-offset: -1px;
+}
+.hiq-cal-day--selected {
+  background: var(--color-accent, #4a9eff);
+  color: #0d1420;
+  font-weight: 600;
+}
+.hiq-cal-day--selected:hover:not(:disabled) { background: var(--color-accent, #4a9eff); }
+.hiq-cal-day--disabled { opacity: 0.3; cursor: not-allowed; }
+.hiq-cal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border, #22304a);
+}
+.hiq-cal-today-btn,
+.hiq-cal-clear-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-accent, #4a9eff);
+  font: 600 12px var(--hiq-font-rounded, system-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.hiq-cal-today-btn:hover,
+.hiq-cal-clear-btn:hover { background: rgba(74, 158, 255, 0.1); }
+.hiq-cal-clear-btn { color: var(--color-muted, #8a97ab); }

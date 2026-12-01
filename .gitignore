@@ -1,0 +1,83 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+!.env.*.example
+*.zip
+deploy.zip
+*.log
+*.tgz
+.DS_Store
+.idea/
+
+coverage/
+# Azure
+.swa/
+# OS
+Thumbs.db
+# TypeScript
+*.tsbuildinfo
+
+# CompIQ pricing harness - Tier 3 is sampled from production, never committed
+backend/harness/corpus/tier3.jsonl
+backend/harness/__snapshots__/tier3/
+backend/harness/fixtures/cardhedge/
+
+# Azure App Service env var dump � contains live secrets; never commit (see PR #2.5)
+backend/azure-app-env-vars.txt
+# Root cleanup artifact-heavy folders (Phase 2.5)
+webapp-logs/
+logdownload_hotfix/
+logdownload_2f6c9d/
+logdownload_*/
+tmp/
+
+# Azure Functions Python bytecode (Finding 10 / source-restoration PR)
+compiq-functions/**/__pycache__/
+
+# Xcode user-specific state (window layout, breakpoints, scheme selection)
+**/xcuserdata/
+
+# Local scratch / command-output dumps (deploy logs, smoke probes, harness output)
+.deploy-output.txt
+.zip-output.txt
+scripts/*-out.txt
+scripts/smoke-*.json
+mcp-server/deploy-log.txt
+backend/harness-output.txt
+backend/unit-suite-output.txt
+harness-output*.txt
+unit-suite-output.txt
+tier1-local-output.txt
+ops-tail.txt
+ops-report.json
+_full.txt
+_full2.txt
+_pe*.txt
+
+# Local secret scratch — connection strings / triage secret hits; never commit
+.blobconn.txt
+filtered-triage-secret-hits.txt
+
+# Local-dev file-backed store fallbacks (production writes to Cosmos).
+# Runtime-mutated per session; keeping them tracked created chronic
+# git-status noise across every session. If a fresh clone needs seed
+# data, add a *.example.json alongside instead of committing runtime state.
+backend/.data/*.json
+
+
+# Windows `> nul` redirects create a real file under Git Bash (27MB and counting)
+nul
+
+# CF-NEVER-AGAIN: the pricing invariant auditor's DETERMINISM state
+# (previous-run provenance fingerprints). Run-local, cached by CI, never committed.
+backend/.audit-state/
+
+# setKey reconciliation census: raw read-only Cosmos aggregates, regenerable by
+# scripts/setkey-reconciliation/census-stale-setkeys.cjs. The VERDICTS derived
+# from them are committed (backend/data/setkey-reconciliation.json); the 5MB of
+# input is not.
+backend/scripts/setkey-reconciliation/out/

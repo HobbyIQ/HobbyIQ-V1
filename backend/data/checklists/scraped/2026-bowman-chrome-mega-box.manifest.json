@@ -1,0 +1,72 @@
+{
+  "scrapedAt": "2026-08-13T03:07:51.341Z",
+  "sourceUrl": "https://img.beckett.com/news/news-content/uploads/2026/04/2026-Bowman-Mega-Box-Baseball-Checklist.xlsx",
+  "sport": "baseball",
+  "year": 2026,
+  "setName": "2026 Bowman Chrome Mega Box",
+  "productKey": "2026-bowman-chrome-mega-box",
+  "setKey": "bowman-chrome-mega-box",
+  "setKeySuperseded": true,
+  "setKeySupersededNote": "R75 (Drew, 2026-09-19): this file's own sourceUrl already names the PLAIN 'Bowman Mega Box' xlsx (note the URL says '2026-Bowman-Mega-Box', not Chrome), and the CSV's roster confirms it -- #1 Aaron Judge, #2 Yoshinobu Yamamoto, #9 Munetaka Murakami RC, #23 Ronald Acuna Jr., #25 Bobby Witt Jr., #52 Shohei Ohtani. That is the plain Bowman Mega Box roster under R75, not Bowman Chrome Mega Box (whose #52 is JJ Wetherholt). The setKey/setName fields on this manifest were wrong; the sourceUrl and the CSV bytes were always right. Superseded by backend/data/checklists/scraped/acq-2026-09-19-beckett-bowman-mega-box-2026/ (setKey bowman-mega). Left in place, not deleted or rewritten -- other tooling references this filename.",
+  "rowCount": 268,
+  "sectionsReport": [
+    {
+      "sheet": "Base",
+      "section": "Mega Chrome Base Cards",
+      "cards": 50
+    },
+    {
+      "sheet": "Base",
+      "section": "Mega Chrome Prospects",
+      "cards": 50
+    },
+    {
+      "sheet": "Base",
+      "section": "Mega Chrome Prospects - Image Variations",
+      "cards": 10
+    },
+    {
+      "sheet": "Base",
+      "section": "Mega Chrome Base Cards - Image Variations",
+      "cards": 10
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Prospect Mega Autographs",
+      "cards": 60
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Prospect Mega Autographs - Image Variations",
+      "cards": 7
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Rookie Mega Autographs",
+      "cards": 10
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Rookie Mega Autographs - Image Variations",
+      "cards": 6
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Mega Bowman Sterling",
+      "cards": 15
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Mega Electric Sluggers",
+      "cards": 25
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Mega Futures",
+      "cards": 25
+    }
+  ],
+  "parallelColumnAuthoritative": true,
+  "migratedAt": "2026-08-25T15:28:26.700Z",
+  "migratedBy": "CF-ONE-CHECKLIST-FORMAT — parallel materialised from the category slug; slug-identical"
+}

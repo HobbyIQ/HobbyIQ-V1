@@ -1,0 +1,192 @@
+name: Daily Market Signals Refresh
+
+# CF-DAILY-MARKET-SIGNALS (Drew, 2026-07-30). Runs after the 5 AM ET
+# refresh + CH ingest completes. Computes 30d-vs-prior-30d momentum
+# per (dimension, key) across colorFamily/edition/finishModifier/
+# insertSet/sport/productLine/isAuto/autoStyle/gradeTier. Writes to
+# market_signals container with 8-day TTL. Consumed by hobbyIqFmv
+# for daily-refreshed momentum adjustment.
+#
+# CF-MARKET-MOVERS-PERSISTED-SNAPSHOT (Fable, 2026-09-12). Also refreshes
+# every scheduled GET /api/compiq/market-movers snapshot shape (see
+# backend/src/services/compiq/marketMoversSnapshot.service.ts). Reusing
+# THIS workflow rather than a new one: it already runs daily right after
+# the CH ingest (freshest pool for both jobs), already does azure/login for
+# OIDC, and has ~18 unused minutes under its 30-minute timeout. The refresh
+# is a raw cross-partition scan of sold_comps per shape, which under fleet
+# load can exceed the App Service front end's 240s idle cut — so it is
+# dispatched (202 + jobId) and polled via poll-admin-job.cjs, same pattern
+# as the "Warm DailyIQ brief" step in daily-refresh.yml and the nightly
+# sub-raw-inversion scan, rather than held open as one HTTP response.
+#
+# CF-STEPS-DO-NOT-SHARE-FATE (2026-09-12, incident triage). The market-
+# movers steps landed WITHOUT `if: always()` and inherited GitHub Actions'
+# default: a step only runs if every step before it in the SAME JOB
+# succeeded. "Run market signals refresh" is a pre-existing, unrelated lane
+# with its own 12-minute budget that can legitimately fail (exit 5) when
+# sold_comps is under fleet load and the scan does not finish in time — and
+# when it does, both new steps below were silently SKIPPED, so the
+# snapshot was never written even though the workflow "ran" that day. Both
+# now carry `if: always()` so a failure in the unrelated signals lane can
+# never again suppress the movers refresh — each step's own success/
+# failure still determines whether the JOB reports red, so a genuine
+# movers-refresh failure is still visible.
+
+on:
+  schedule:
+    # 5:30 AM ET = 09:30 UTC (EST) / 10:30 UTC (EDT). Use 10:30 UTC
+    # to catch both — it's 6:30 EDT / 5:30 EST which both fall after
+    # the 5:00 AM ingest.
+    - cron: "30 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # Azure OIDC for App Service secret fetch
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+      - name: Install backend deps
+        working-directory: backend
+        run: npm ci
+      - name: Build backend dist
+        working-directory: backend
+        run: npm run build
+      - name: Login to Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1259D9D213E34AE29B2DD54B3E755C4D }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_5AB8B3DC612348FD9D37DBE28FF40802 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_A45CF8552AE94AF68A046FB846E21206 }}
+      - name: Fetch COSMOS_CONNECTION_STRING
+        shell: bash
+        run: |
+          CS=$(az webapp config appsettings list \
+            --name HobbyIQ3 \
+            --resource-group rg-hobbyiq-dev \
+            --query "[?name=='COSMOS_CONNECTION_STRING'].value | [0]" \
+            -o tsv)
+          if [ -z "$CS" ]; then
+            echo "::error::FAILED to fetch COSMOS_CONNECTION_STRING"
+            exit 1
+          fi
+          echo "::add-mask::$CS"
+          echo "COSMOS_CONNECTION_STRING=$CS" >> "$GITHUB_ENV"
+      - name: Run market signals refresh
+        # CF-A-KILLED-JOB-CANNOT-REPORT-PROGRESS. refresh-market-signals gained
+        # the shared clock in the #1944 ratchet's wave 4, and its DEFAULT is
+        # sized for the backfill runner's 150-minute step. THIS job has
+        # `timeout-minutes: 30` -- shared with npm ci, a full backend build,
+        # AND the market-movers snapshot dispatch+poll step below -- so the
+        # default would be a "budget" a whole order of magnitude above the
+        # ceiling it is supposed to stop under, i.e. no budget at all.
+        #
+        # THE ARITHMETIC (2026-09-12, #2080). Measured against the 30-minute
+        # job ceiling, from run 34699396520:
+        #
+        #   checkout + setup-node + npm ci + build + azure login + fetch CS
+        #                                                        ~1 minute
+        #   this step (RUN_MINUTES)                             <= 20 minutes
+        #   market-movers snapshot dispatch+poll                 ~5.5 minutes
+        #   -------------------------------------------------------------
+        #   worst case                                          ~26.5 minutes
+        #
+        # leaving ~3.5 minutes of margin under the 30-minute kill for
+        # variance in the setup steps and the poll's own overhead. 20 minutes
+        # replaces the original 12: run 34688789170 (2026-09-12) measured
+        # 7,697 rows/s over a 5.3M-row scan and needed ~11.5 minutes for the
+        # scan alone plus ~90s for the emit loop -- ~13 minutes total, no
+        # longer inside a 12-minute budget, and sold_comps grows daily. 20
+        # minutes covers that need with real margin rather than clearing it
+        # by luck on the RU-contention of a given night.
+        #
+        # THE RESUMABLE CURSOR (#2080) IS THE SAFETY NET, NOT THE FIX FOR
+        # THIS. refresh-market-signals.cjs now persists a scan continuation
+        # token (crawl_state, chunked, <20h old) on a budget stop, so a night
+        # where even 20 minutes is not enough (heavier census-fleet
+        # contention on the shared 10k RU/s, or the pool growing past what
+        # 20 minutes clears) still finishes across this run and the next
+        # scheduled dispatch instead of losing the same race by a wider
+        # margin every day. Raising RUN_MINUTES further from here is the
+        # signal to shrink MARKET_SIGNALS_WINDOW_DAYS instead (scan cost is
+        # roughly linear in the window) -- see the script's own header
+        # comment for that tradeoff -- never to push this step's share past
+        # what the market-movers step and the job's own ceiling can still
+        # absorb.
+        #
+        # A STOP HERE REFUSES AND EXITS 5, by design: the signals are ratios of
+        # medians and counts over the whole window, so a partial scan would
+        # publish wrong momentum over the top of right momentum. A red run
+        # saying "the window did not fit in 20 minutes" is the correct outcome
+        # and the signal to widen this job, never to widen the budget past the
+        # ceiling.
+        env:
+          MARKET_SIGNALS_APPLY: "true"
+          MARKET_SIGNALS_WINDOW_DAYS: "30"
+          MARKET_SIGNALS_MIN_VOLUME: "20"
+          RUN_MINUTES: "20"
+        run: node backend/scripts/refresh-market-signals.cjs
+
+      # CF-MARKET-MOVERS-PERSISTED-SNAPSHOT (Fable, 2026-09-12).
+      # `if: always()` — see CF-STEPS-DO-NOT-SHARE-FATE above. Runs even
+      # when the unrelated "Run market signals refresh" step failed. (A
+      # cancelled workflow run still short-circuits before this — always()
+      # only overrides a normal step FAILURE, not a run cancellation.)
+      - name: Guard — ADMIN_API_TOKEN present
+        if: always()
+        env:
+          ADMIN_API_TOKEN: ${{ secrets.ADMIN_API_TOKEN }}
+        run: |
+          if [ -z "$ADMIN_API_TOKEN" ]; then
+            echo "::error::ADMIN_API_TOKEN secret missing — skipping market-movers snapshot refresh"
+            exit 1
+          fi
+          echo "::add-mask::$ADMIN_API_TOKEN"
+
+      - name: Refresh market-movers snapshots (dispatch + poll)
+        if: always()
+        # Same dispatch+poll shape as "Warm DailyIQ brief" in daily-refresh.yml
+        # and the nightly sub-raw-inversion scan: the refresh walks sold_comps
+        # once per scheduled shape (see scheduledSnapshotShapes()) and can
+        # exceed the App Service front end's 240s idle cut under fleet load,
+        # so this dispatches (202 + jobId) and polls instead of holding one
+        # HTTP response open.
+        env:
+          ADMIN_API_TOKEN: ${{ secrets.ADMIN_API_TOKEN }}
+        run: |
+          set -o pipefail
+          set +e
+          node backend/scripts/poll-admin-job.cjs \
+            --label market-movers-snapshots \
+            --method POST \
+            --dispatch-url "https://hobbyiq3-e5a4dgfsdnb5fbha.centralus-01.azurewebsites.net/api/admin/market-movers/refresh-snapshots" \
+            --status-url "https://hobbyiq3-e5a4dgfsdnb5fbha.centralus-01.azurewebsites.net/api/admin/market-movers/refresh-snapshots/status" \
+            --auth-header "Authorization: Bearer $ADMIN_API_TOKEN" \
+            2>&1 | tee /tmp/market-movers-poll.log
+          POLL_RC=$?
+          set -e
+          if [ "$POLL_RC" -eq 2 ]; then
+            echo "::error::market-movers snapshot refresh never reported settled — UNKNOWN, not a failure; the run may have finished on the other instance"
+            exit 1
+          fi
+          if [ "$POLL_RC" -ne 0 ]; then
+            echo "::error::market-movers snapshot refresh failed"
+            exit 1
+          fi
+          RESULT=$(sed -n 's/^RESULT_JSON //p' /tmp/market-movers-poll.log | tail -n1)
+          if [ -z "$RESULT" ]; then
+            echo "::error::market-movers snapshot refresh settled without a summary body"
+            exit 1
+          fi
+          echo "$RESULT" | jq '.result'

@@ -1,0 +1,280 @@
+{
+  "scrapedAt": "2026-09-20T02:02:23.994Z",
+  "sourceUrl": "https://beckett-www.s3.amazonaws.com/news/news-content/uploads/2025/07/2024-Panini-Select-Football-Checklist.xlsx",
+  "source": "beckett-s3-2026-09-19",
+  "sport": "football",
+  "year": 2024,
+  "setName": "2024 Panini Select Football",
+  "productKey": "2024-panini-select",
+  "setKey": "panini-select",
+  "rowCount": 19586,
+  "parallelColumnAuthoritative": true,
+  "heldRows": {
+    "rows": 19586,
+    "reason": "two Beckett sections -- Score Select Throwback, Snapshots -- are printed twice with disjoint rosters; key naming for the second roster awaits owner ruling"
+  },
+  "sectionsReport": [
+    {
+      "sheet": "Base",
+      "section": "Base Concourse",
+      "category": "base",
+      "cards": 100,
+      "role": "anchor"
+    },
+    {
+      "sheet": "Base",
+      "section": "Base Premier Level",
+      "category": "base",
+      "cards": 100,
+      "role": "anchor"
+    },
+    {
+      "sheet": "Base",
+      "section": "Base Club Level",
+      "category": "base",
+      "cards": 100,
+      "role": "anchor"
+    },
+    {
+      "sheet": "Base",
+      "section": "Base Suite Level",
+      "category": "base",
+      "cards": 100,
+      "role": "anchor"
+    },
+    {
+      "sheet": "Base",
+      "section": "Base Field Level",
+      "category": "base",
+      "cards": 100,
+      "role": "anchor"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Hall Selections",
+      "category": "auto-hall-selections",
+      "cards": 4,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Jumbo Rookie Signature Swatches Prizm",
+      "category": "auto-jumbo-rookie-signature-swatches",
+      "cards": 45,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Jumbo Signature Swatches Prizm",
+      "category": "auto-jumbo-signature-swatches",
+      "cards": 12,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Prime Selections Prizm Signatures",
+      "category": "auto-prime-selections-prizm-signatures",
+      "cards": 76,
+      "role": "parallel",
+      "anchor": "Autographs>Signatures Prizm",
+      "rung": "Prime Selection"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Rookie Signature Memorabilia Prizm",
+      "category": "auto-rookie-signature-memorabilia",
+      "cards": 50,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Rookie Signature Memorabilia Gold Wave Prizm",
+      "category": "auto-rookie-signature-memorabilia-gold-wave-prizm",
+      "cards": 39,
+      "role": "parallel",
+      "anchor": "Autographs>Rookie Signature Memorabilia Prizm",
+      "rung": "Gold Wave"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Rookie Signature Memorabilia Red Wave Prizm",
+      "category": "auto-rookie-signature-memorabilia-red-wave-prizm",
+      "cards": 160,
+      "role": "parallel",
+      "anchor": "Autographs>Rookie Signature Memorabilia Prizm",
+      "rung": "Red Wave"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Rookie Signatures Prizm",
+      "category": "auto-rookie-signatures-prizm",
+      "cards": 41,
+      "role": "parallel",
+      "anchor": "Autographs>Signatures Prizm",
+      "rung": "Rookie"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Select Signatures Prizm",
+      "category": "auto-select-signatures",
+      "cards": 642,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Select Signatures Prizm",
+      "category": "auto-select-signatures-2",
+      "cards": 87,
+      "role": "parallel",
+      "anchor": "Autographs>Signatures Prizm",
+      "rung": "Select"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Signatures Prizm",
+      "category": "auto-signatures",
+      "cards": 58,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Autographs",
+      "section": "Spectra HOF Signatures Prizm",
+      "category": "auto-spectra-hof-signatures-prizm",
+      "cards": 75,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Memorabilia",
+      "section": "Draft Selections Memorabilia Prizm",
+      "category": "insert-draft-selections-memorabilia",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Memorabilia",
+      "section": "Jumbo Rookie Swatch Prizm",
+      "category": "insert-jumbo-rookie-swatch",
+      "cards": 42,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Memorabilia",
+      "section": "Multiverse",
+      "category": "insert-multiverse",
+      "cards": 50,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Memorabilia",
+      "section": "Rookie Swatches Prizm",
+      "category": "insert-rookie-swatches",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Memorabilia",
+      "section": "Sparks Prizm",
+      "category": "insert-sparks",
+      "cards": 58,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Alter Ego",
+      "category": "insert-alter-ego",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Color Wheel",
+      "category": "insert-color-wheel",
+      "cards": 20,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Neon Icons",
+      "category": "insert-neon-icons",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Phenomenon",
+      "category": "insert-phenomenon",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Score Select Throwback",
+      "category": "insert-score-select-throwback",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Score Select Throwback",
+      "category": "insert-score-select-throwback-2",
+      "cards": 24,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Select Future",
+      "category": "insert-select-future",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Select Numbers",
+      "category": "insert-select-numbers",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Starcade",
+      "category": "insert-starcade",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Snapshots",
+      "category": "insert-snapshots",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Snapshots",
+      "category": "insert-snapshots-2",
+      "cards": 24,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "Inserts",
+      "section": "Watercolors",
+      "category": "insert-watercolors",
+      "cards": 25,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "XRC Redemptions",
+      "section": "2025 XRC Prizm",
+      "category": "insert-2025-xrc-prizm",
+      "cards": 20,
+      "role": "own-cards"
+    },
+    {
+      "sheet": "XRC Redemptions",
+      "section": "2025 XRC Mystery Autograph Prizm",
+      "category": "auto-2025-xrc-mystery-autograph",
+      "cards": 5,
+      "role": "own-cards"
+    }
+  ]
+}

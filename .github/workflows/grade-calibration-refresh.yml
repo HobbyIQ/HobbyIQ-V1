@@ -1,0 +1,230 @@
+name: Grade Calibration Refresh (weekly)
+
+# CF-GRADE-CALIBRATION-REFRESH (Drew, 2026-07-18). Auto-refreshes
+# gradeCalibrationData.ts weekly from live sold_comps data (OUR pool).
+# Note: watches gradeCalibrationData.ts (the AUTO-GENERATED file) —
+# gradeCalibrationConfig.ts is human-maintained and this workflow
+# leaves it alone (fixed 2026-07-22, was mistakenly watching Config).
+# When ratios shift materially, opens a PR labeled
+# `grade-calibration-refresh` for human review. Small shifts within
+# the safety band (±30% per entry) auto-merge; larger shifts require
+# manual approval.
+#
+# Cadence: Sundays 6AM ET (10 UTC). Fires AFTER the daily 5AM refresh
+# so the ingest catches up first.
+#
+# Manual dispatch also supported via GH Actions UI.
+#
+# Rollback: `git revert <sha>` on the calibration commit restores
+# the previous ratios. The config file is deterministic given a
+# sold_comps snapshot, so re-running the script post-revert
+# reproduces the same output — safe to iterate.
+
+on:
+  schedule:
+    - cron: "0 10 * * 0"   # Sundays 6AM ET = 10 UTC
+  workflow_dispatch:
+    inputs:
+      auto_merge_safe_deltas:
+        description: 'Auto-merge when all deltas are within ±30% safety band'
+        required: false
+        type: choice
+        default: 'true'
+        options: ['true', 'false']
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    # CF-CALIBRATION-TIMEOUT-BUMP (Drew, 2026-07-22). Cosmos serverless
+    # RU pressure has increased as sold_comps grew past 16M rows;
+    # the 30-min timeout is now regularly hit, cancelling the workflow
+    # before it can emit data. Bump to 60 to give retry chains room.
+    #
+    # CF-CALIBRATION-TIMEOUT-V2 (Drew, 2026-07-26). Bumped 60 → 120 to
+    # accommodate the expanded family lists (PANINI_SPORT_FAMILIES 22 → 36,
+    # POKEMON_FAMILIES 15 → 32, added Pokemon as a third sport) and the
+    # 730-day lookback for sport overlays. Rough query count: baseline 207,
+    # sport overlays 972 (3×36×9), pokemon 288 → ~1500 total queries, up
+    # from ~600. RU-per-query is also higher on the 2× window.
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend deps
+        working-directory: backend
+        run: npm ci --prefer-offline --no-audit --no-fund
+
+      - name: Login to Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1259D9D213E34AE29B2DD54B3E755C4D }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_5AB8B3DC612348FD9D37DBE28FF40802 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_A45CF8552AE94AF68A046FB846E21206 }}
+
+      - name: Fetch COSMOS_CONNECTION_STRING (silent — never echoed)
+        id: cosmos
+        run: |
+          CS=$(az webapp config appsettings list \
+            --name HobbyIQ3 --resource-group rg-hobbyiq-dev \
+            --query "[?name=='COSMOS_CONNECTION_STRING'].value" -o tsv | tr -d '\r\n')
+          if [ -z "$CS" ]; then
+            echo "::error::COSMOS_CONNECTION_STRING empty — aborting"
+            exit 1
+          fi
+          echo "::add-mask::$CS"
+          echo "cs=$CS" >> "$GITHUB_OUTPUT"
+
+      - name: Snapshot current config for delta comparison
+        run: |
+          cp backend/src/services/compiq/gradeCalibrationData.ts \
+             /tmp/gradeCalibrationData.previous.ts || true
+
+      # CF-BURST-COSMOS-DEFERRED (Drew, 2026-07-23). PR #699's burst
+      # step was removed because the GH Actions service principal
+      # lacks Cosmos DB IAM permissions. Restore this step once the
+      # `Cosmos DB Operator` role is granted to the GH Actions identity
+      # (object id aa4f53c7-02e0-43cd-a19c-b5dec1639cb7). Until then,
+      # Refresh runs at the 400 RU/s baseline and takes ~50 min instead
+      # of ~10, but succeeds without IAM changes.
+
+      - name: Run calibration script
+        env:
+          COSMOS_CONNECTION_STRING: ${{ steps.cosmos.outputs.cs }}
+        working-directory: backend
+        run: |
+          set -euo pipefail
+          node scripts/grade-calibrate.mjs 2>&1 | tee /tmp/calibrate.log
+
+      # CF-COVERAGE-SIMULATES-THE-LOOKUP (2026-09-03, audit C-4). The
+      # coverage script simulates the REAL lookup for every cell it counts
+      # and exits non-zero on a stranded one — a cell the table contains
+      # but no caller can reach. This gate is why C-4 cannot recur
+      # silently: a refresh that writes unreachable keys now fails here
+      # instead of shipping a table that reads as healthy.
+      - name: Gate on lookup reachability
+        working-directory: backend
+        run: |
+          set -euo pipefail
+          node scripts/grade-calibration-coverage.cjs 2>&1 | tee /tmp/coverage.log
+
+      - name: Detect config change
+        id: diff
+        run: |
+          if [ ! -f /tmp/gradeCalibrationData.previous.ts ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "reason=first-run" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if diff -q /tmp/gradeCalibrationData.previous.ts \
+                    backend/src/services/compiq/gradeCalibrationData.ts > /dev/null; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No config change — nothing to commit."
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "reason=ratios-shifted" >> "$GITHUB_OUTPUT"
+
+      - name: Compute delta magnitude (safety band check)
+        id: safety
+        if: steps.diff.outputs.changed == 'true' && steps.diff.outputs.reason != 'first-run'
+        run: |
+          node -e "
+            const oldC = require('/tmp/gradeCalibrationData.previous.ts'.replace('.ts', '.js'));
+            const newC = require('${{ github.workspace }}/backend/src/services/compiq/gradeCalibrationData.ts'.replace('.ts', '.js'));
+            let maxDeltaPct = 0;
+            let flagged = 0;
+            for (const family of Object.keys(newC.GRADE_CALIBRATION || {})) {
+              for (const grader of Object.keys(newC.GRADE_CALIBRATION[family] || {})) {
+                const newR = newC.GRADE_CALIBRATION[family][grader].medianRatio;
+                const oldR = oldC.GRADE_CALIBRATION?.[family]?.[grader]?.medianRatio;
+                if (!oldR) continue;
+                const deltaPct = Math.abs((newR - oldR) / oldR) * 100;
+                if (deltaPct > 30) flagged++;
+                if (deltaPct > maxDeltaPct) maxDeltaPct = deltaPct;
+              }
+            }
+            console.log('MAX_DELTA_PCT=' + maxDeltaPct.toFixed(1));
+            console.log('FLAGGED=' + flagged);
+          " > /tmp/safety.txt 2>&1 || echo "safety-check-failed" > /tmp/safety.txt
+          cat /tmp/safety.txt
+          # For the initial workflow shape, we output flags to be read by
+          # downstream steps. If the .ts import above fails at runtime,
+          # we conservatively require human review.
+
+      # CF-GRADE-CAL-BRANCH-PUSH (Drew, 2026-07-26, prod-readiness
+      # audit P0.6 follow-through). PR #774 tried direct-push to main
+      # but branch protection blocks it. Ops-audit run
+      # 30202416639 confirmed: `error: failed to push some refs to main`.
+      # The org "Allow GitHub Actions to create and approve pull
+      # requests" setting also isn't enabled, so `gh pr create` from
+      # the bot fails too.
+      #
+      # Compromise: push to a dated branch. Drew merges manually via
+      # normal GitHub UI (or via `gh pr create` from his laptop after
+      # reviewing the diff). The branch always exists post-run;
+      # workflow summary tells him it's there. Manual merge means
+      # weekly (~1 min of Drew's time) but works within existing
+      # branch protection + org security.
+      - name: Commit + push refreshed calibration to dated branch
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="grade-calibration-refresh-$(date -u +%Y%m%d)"
+          git config user.name "grade-calibration-bot"
+          git config user.email "bot@justtheboysandcards.com"
+          git checkout -b "$BRANCH"
+          git add backend/src/services/compiq/gradeCalibrationData.ts
+          cat > /tmp/commit-msg.txt <<EOF
+          chore(calibration): weekly refresh of grade-tier ratios
+
+          Auto-generated by .github/workflows/grade-calibration-refresh.yml.
+          Ratios computed from sold_comps (OUR pool, grouped by
+          hobbyiqCardId) via
+          backend/scripts/grade-calibrate.mjs.
+
+          Delta summary (max change vs previous):
+          $(cat /tmp/safety.txt || echo 'safety check unavailable')
+
+          Full script output:
+          $(tail -60 /tmp/calibrate.log || echo 'no output captured')
+          EOF
+          git commit -F /tmp/commit-msg.txt
+          git push -u origin "$BRANCH" --force-with-lease
+          # Emit an actions-summary note so Drew sees it in the run page.
+          {
+            echo "## Grade calibration refresh — MANUAL MERGE REQUIRED"
+            echo ""
+            echo "Branch \`$BRANCH\` was pushed with a fresh \`gradeCalibrationData.ts\`."
+            echo ""
+            echo "**Next step:** review the diff and merge to main (branch protection blocks the bot from doing this)."
+            echo ""
+            echo "\`\`\`"
+            echo "gh pr create --base main --head $BRANCH --title 'chore(calibration): weekly grade-tier refresh' --body '$(cat /tmp/safety.txt || echo auto)'"
+            echo "\`\`\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report no-change
+        if: steps.diff.outputs.changed == 'false'
+        run: |
+          echo "No calibration changes this week. Pool is stable — well-covered families."
+
+      # CF-BURST-COSMOS-DEFERRED (Drew, 2026-07-23). Scale-down step
+      # removed together with the burst step above. Restore both when
+      # the GH Actions identity gets Cosmos DB Operator role.

@@ -1,0 +1,220 @@
+name: Weekly Auto-Multiplier Calibration Refresh
+
+# CF-AUTO-MULTIPLIER-REFRESH-JOB (2026-06-28) — step 4 of the ML loop
+# documented in backend/docs/ml-calibration-architecture.md.
+#
+# Weekly cron re-runs backend/scripts/calibrate-auto-multipliers.cjs against
+# CardHedge to refresh the empirical autograph multiplier table.
+#
+# Pipeline:
+#   1. Scan ~1000 prospect-autograph cards' all-prices-by-card from CH
+#   2. Compute per-(company, grade, raw-tier) trimmed-median ratios
+#   3. Write backend/data/auto-multipliers-latest.json
+#   4. Sanity-gate: refuse the commit if any ratio is outside [0.5×, 1.5×]
+#      of the prior week's value AND prior sample size was >=10 (avoids
+#      replacing a high-confidence ratio with a noisy new one).
+#   5. Commit + push if the file changed
+#   6. Trigger the deploy workflow so the engine picks up the new table
+#
+# Per the trustworthiness guardrails in ml-calibration-architecture.md,
+# the sanity gate is "monotonically self-improving" enforcement — a
+# regressing calibration is rejected rather than deployed.
+
+on:
+  schedule:
+    # Sundays 02:00 UTC = ~9pm Saturday America/Los_Angeles. Catches the
+    # weekend-end CH data settlement before Monday user traffic.
+    - cron: "0 2 * * 0"
+  # Manual override for ad-hoc refresh / debugging
+  workflow_dispatch:
+    inputs:
+      force_commit:
+        description: "Skip sanity gate (use for first run or known recovery)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write  # needed to push the regenerated JSON back to main
+  id-token: write  # for Azure OIDC login to fetch CH key from App Service
+  actions: write   # CF-AUTO-MULT-DISPATCH-PERM (Drew, 2026-07-26): the
+                   # "Trigger backend deploy" step calls
+                   # github.rest.actions.createWorkflowDispatch which
+                   # needs actions:write. Without it, the step throws
+                   # "Resource not accessible by integration" and the
+                   # calibration succeeds but the deploy never fires,
+                   # so the freshly-calibrated data sits in main and
+                   # doesn't reach prod until the next unrelated deploy.
+
+jobs:
+  refresh-calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # full history so we can compare against prior calibration
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+
+      - name: Install backend deps (for @azure/cosmos + ioredis etc — script needs @azure/cosmos isn't required, but install keeps node-fetch ABI consistent)
+        working-directory: backend
+        run: npm ci
+
+      # CF-CH-KEY-APP-SERVICE-SOURCE (Drew, 2026-07-26). CARD_HEDGE_API_KEY
+      # is not a repo secret — it lives in HobbyIQ3 App Service application
+      # settings (memory: reference_card_hedge_api_key_location). Prior
+      # workflow used `env: CARD_HEDGE_API_KEY: ${{ secrets.CARD_HEDGE_API_KEY }}`
+      # which resolved to empty and killed the calibration on every weekly
+      # run. Fetch it via `az` (same pattern as searchtokens-nightly /
+      # promote-aliases-nightly). Never echoed; masked in logs via
+      # ::add-mask::.
+      - name: Login to Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1259D9D213E34AE29B2DD54B3E755C4D }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_5AB8B3DC612348FD9D37DBE28FF40802 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_A45CF8552AE94AF68A046FB846E21206 }}
+
+      - name: Fetch CARD_HEDGE_API_KEY from HobbyIQ3 App Service
+        shell: bash
+        run: |
+          KEY=$(az webapp config appsettings list \
+            --name HobbyIQ3 \
+            --resource-group rg-hobbyiq-dev \
+            --query "[?name=='CARD_HEDGE_API_KEY'].value | [0]" \
+            -o tsv)
+          if [ -z "$KEY" ]; then
+            echo "FAILED to fetch CARD_HEDGE_API_KEY from App Service" >&2
+            exit 1
+          fi
+          echo "::add-mask::$KEY"
+          echo "CARD_HEDGE_API_KEY=$KEY" >> "$GITHUB_ENV"
+          echo "CARD_HEDGE_API_KEY fetched (length: ${#KEY})"
+
+      - name: Snapshot prior calibration for sanity gate
+        id: snapshot
+        run: |
+          if [ -f backend/data/auto-multipliers-latest.json ]; then
+            cp backend/data/auto-multipliers-latest.json /tmp/auto-multipliers-prior.json
+            echo "had_prior=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "had_prior=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run calibration scan
+        working-directory: backend
+        run: node scripts/calibrate-auto-multipliers.cjs
+
+      - name: Promote dated output to latest
+        # The script writes auto-multipliers-YYYY-MM-DD.json into its own
+        # dir (backend/scripts/) — not backend/. CF-AUTO-MULT-OUTPUT-PATH
+        # (Drew, 2026-07-26): prior glob `backend/auto-multipliers-*.json`
+        # never matched → workflow died with "scan produced no output
+        # file" even when the scan succeeded. Both locations are honored.
+        #
+        # CF-A-NON-MATCHING-GLOB-KILLS-THE-STEP (2026-09-18). That fix was
+        # right about the PATH and still failed, because the failure was
+        # never really about the path:
+        #
+        #   [calibrate] DONE → .../backend/scripts/auto-multipliers-2026-09-13.json
+        #   ::error::scan produced no output file
+        #
+        # The scan wrote the file the glob names. `actions/runner` runs every
+        # `run:` block as `bash --noprofile --norc -e -o pipefail`. Given two
+        # patterns where the SECOND matches nothing, `ls` exits 2 — and with
+        # `pipefail` that status survives the pipe through `tail`, so `-e`
+        # kills the step at the assignment. The `if` never runs; the error
+        # line is only echoed because the runner prints the whole script.
+        # Reproduced: `bash -e t.sh` -> rc=0, `bash -e -o pipefail t.sh` -> rc=2.
+        #
+        # So the glob is expanded WITHOUT `ls`: bash sets an unmatched pattern
+        # to the literal string, a `-f` test rejects those, and nothing in the
+        # search can set a non-zero status. The emptiness check is the one
+        # thing that decides, which is what the original intent was.
+        run: |
+          DATED=""
+          for f in backend/scripts/auto-multipliers-*.json backend/auto-multipliers-*.json; do
+            [ -f "$f" ] || continue
+            if [ -z "$DATED" ] || [ "$f" \> "$DATED" ]; then DATED="$f"; fi
+          done
+          if [ -z "$DATED" ]; then
+            echo "::error::scan produced no output file (searched backend/scripts/ and backend/)"
+            exit 1
+          fi
+          mkdir -p backend/data
+          mv "$DATED" backend/data/auto-multipliers-latest.json
+          echo "promoted $DATED → backend/data/auto-multipliers-latest.json"
+
+      - name: Sanity-gate against prior calibration
+        # Refuse the run if any non-trivial ratio (prior n >= 10) moves
+        # outside [0.5×, 1.5×] of last week's value. Forces human review
+        # rather than silent breakage on a noisy refresh.
+        if: steps.snapshot.outputs.had_prior == 'true' && github.event.inputs.force_commit != 'true'
+        run: |
+          node -e '
+            const fs = require("fs");
+            const prior = JSON.parse(fs.readFileSync("/tmp/auto-multipliers-prior.json", "utf-8"));
+            const next = JSON.parse(fs.readFileSync("backend/data/auto-multipliers-latest.json", "utf-8"));
+            const regressions = [];
+            for (const company of Object.keys(prior.table ?? {})) {
+              for (const grade of Object.keys(prior.table[company] ?? {})) {
+                for (const tier of Object.keys(prior.table[company][grade] ?? {})) {
+                  const p = prior.table[company][grade][tier];
+                  const n = next.table?.[company]?.[grade]?.[tier];
+                  const priorN = prior.diagnostics?.[company]?.[grade]?.[tier]?.n ?? 0;
+                  if (typeof p !== "number" || typeof n !== "number" || priorN < 10) continue;
+                  const ratio = n / p;
+                  if (ratio < 0.5 || ratio > 1.5) {
+                    regressions.push(`${company}/${grade}/${tier}: prior=${p} (n=${priorN}) → new=${n} ratio=${ratio.toFixed(3)}`);
+                  }
+                }
+              }
+            }
+            if (regressions.length > 0) {
+              console.error("Sanity-gate FAILED — calibration drift exceeded [0.5×, 1.5×] bounds:");
+              regressions.forEach((r) => console.error("  - " + r));
+              process.exit(1);
+            }
+            console.log("Sanity-gate PASS: " + Object.keys(next.table ?? {}).join(",") + " companies, all ratios within bounds.");
+          '
+
+      - name: Check for content change
+        id: change_check
+        run: |
+          if git diff --quiet backend/data/auto-multipliers-latest.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No calibration changes since last run."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Calibration changed — will commit."
+          fi
+
+      - name: Commit + push refreshed calibration
+        if: steps.change_check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add backend/data/auto-multipliers-latest.json
+          git commit -m "chore(ml): weekly auto-multiplier calibration refresh
+
+          Refreshed by CF-AUTO-MULTIPLIER-REFRESH-JOB cron.
+          See backend/docs/ml-calibration-architecture.md for the loop."
+          git push origin HEAD:main
+
+      - name: Trigger backend deploy
+        if: steps.change_check.outputs.changed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: "daily-refresh.yml",
+              ref: "main",
+            });
+            console.log("Triggered daily-refresh.yml to ship the new calibration.");
