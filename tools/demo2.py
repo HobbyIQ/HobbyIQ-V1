@@ -40,7 +40,16 @@ def phone(inner, w=880, h=1250):
 <div id="feed" style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;overflow:hidden">{inner}</div>
 <div style="background:#0d1d3d;border-radius:40px;padding:18px 30px;font-size:26px;color:#4f6489">Ask HobbyIQ…</div></div>"""
 
-def reel_frame(inner, slide=0):
+def reel_frame(inner, slide=0, head=None):
+    if head:
+        kick, stmt = head
+        return f"""<div style="display:flex;align-items:center;gap:20px">
+<span style="{BC};font-weight:700;font-size:38px;letter-spacing:6px;color:#86e04e;text-transform:uppercase">HobbyIQ · {kick}</span>
+<span style="flex:1;height:3px;background:#1a2d52"></span>
+<span style="{BC};font-weight:600;font-size:30px;letter-spacing:3px;color:#93a6c6;text-transform:uppercase">Example</span></div>
+<h1 style="margin:16px 0 0;{BC};font-weight:700;font-size:72px;line-height:.98;color:#eaf2ff;text-transform:uppercase">{stmt.replace('<br>',' ')}</h1>
+<div style="flex:1;display:flex;justify-content:center;align-items:center;transform:translateY({slide}px)">{phone(inner, 880, 1130)}</div>
+<p style="margin:0;text-align:center;{BC};font-weight:700;font-size:48px;color:#86e04e">hobby-iq.com · First month free</p>"""
     return f"""<div style="display:flex;align-items:center;gap:20px">
 <span style="{BC};font-weight:700;font-size:42px;letter-spacing:6px;color:#86e04e;text-transform:uppercase">Just ask</span>
 <span style="flex:1;height:3px;background:#1a2d52"></span>
@@ -52,13 +61,13 @@ def check(pg, label):
     of = pg.evaluate("()=>{const f=document.getElementById('feed');return f?f.scrollHeight-f.clientHeight:0}")
     if of > 2: raise SystemExit(f"OVERFLOW {label}: {of}px")
 
-def render_demo(pg, slug, outdir):
+def render_demo(pg, slug, outdir, head=None):
     q, title, rows, note, btn, dn = C[slug]
     d = os.path.join(outdir, "demo2_" + slug); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     st = []
-    st += [dict(typed=0, slide=s) for s in (90, 30, 0)]
-    for i in range(1, 6): st.append(dict(typed=round(len(q) * i / 5)))
-    st += [dict()] * 2 + [dict(dots=True)] * 5
+    st += [dict(typed=0, n=0, slide=s) for s in (90, 30, 0)]
+    for i in range(1, 6): st.append(dict(typed=round(len(q) * i / 5), n=0))
+    st += [dict(n=0)] * 2 + [dict(dots=True)] * 5
     for k in range(1, len(rows) + 1): st += [dict(n=k)] * 2
     if btn and dn:
         st += [dict()] * 16 + [dict(tap=1)] * 2 + [dict(tap=2, done=True)] * 36
@@ -71,7 +80,7 @@ def render_demo(pg, slug, outdir):
         key = tuple(sorted(a.items())); p = os.path.join(d, f"{i:04d}.png"); i += 1
         if key in cache: shutil.copy(cache[key], p); continue
         slide = a.pop("slide")
-        pg.set_content(R.page(reel_frame(chat(slug, **a), slide), 1080, 1920, "150px 80px 130px")); pg.wait_for_timeout(30)
+        pg.set_content(R.page(reel_frame(chat(slug, **a), slide, head), 1080, 1920, "150px 80px 130px")); pg.wait_for_timeout(30)
         check(pg, f"{slug} {s}"); pg.screenshot(path=p); cache[key] = p
     out = os.path.join(d, "demo.mp4")
     R.enc(["ffmpeg", "-y", "-framerate", "15", "-i", os.path.join(d, "%04d.png"), "-vf", "fps=30,format=yuv420p"] + R.V, out)
