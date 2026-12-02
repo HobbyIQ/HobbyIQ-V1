@@ -10,16 +10,16 @@ GIVEAWAY = (
 REELS = [
   dict(slug="r01-comps-are-history", date="2026-12-07T10:00:00", pillar="Education War",
     beats=[
-      dict(kicker="Comps are history", tag="Education", h1="Last sold is a<br>rear-view mirror."),
-      dict(kicker="Comps are history", tag="Education", h1="One sale.<br>Wrong parallel.<br>Old grade.", body="That's not a price. That's a guess."),
-      dict(kicker="Comps are history", tag="HobbyIQ does", h1="Price the<br>whole picture.",
+      dict(kicker="Pricing", tag="Education", h1="Last sold is a<br>rear-view mirror."),
+      dict(kicker="Pricing", tag="Education", h1="One sale.<br>Wrong parallel.<br>Old grade.", body="That's not a price. That's a guess."),
+      dict(kicker="Pricing", tag="HobbyIQ does", h1="Price the<br>whole picture.",
            steps=["Pins the exact card: set, parallel, grade", "Reads every sale in your Card Ladder",
                   "Checks the sister parallels that sell every week", "Tells you when the comp is thin"]),
-      dict(kicker="Comps are history", tag="Show your cards", h1="Real sales stay<br>apart from the<br>estimate.", body="You always see what it's built on."),
+      dict(kicker="Pricing", tag="Show your cards", h1="Real sales stay<br>apart from the<br>estimate.", body="You always see what it's built on."),
       dict(cta=True),
     ],
-    alt="HobbyIQ: Comps are history. Last sold is a rear-view mirror.",
-    caption="Last sold is a rear-view mirror. 🪞\n\nOne sale of the wrong parallel in the wrong grade isn't a price. HobbyIQ pins the exact card, reads every sale in YOUR Card Ladder, checks the sister parallels that sell every week, and tells you straight when the comp is thin. Real sales stay apart from the estimate.\n\nComps are history. Your AI command center for the hobby.",
+    alt="HobbyIQ: last sold is a rear-view mirror.",
+    caption="Last sold is a rear-view mirror. 🪞\n\nOne sale of the wrong parallel in the wrong grade isn't a price. HobbyIQ pins the exact card, reads every sale in YOUR Card Ladder, checks the sister parallels that sell every week, and tells you straight when the comp is thin. Real sales stay apart from the estimate.\n\nThe hard work, simplified. HobbyIQ works inside your AI.",
     tags="#sportscards #thehobby #cardladder #comps #baseballcards"),
 
   dict(slug="r02-no-comps-numbered", date="2026-12-08T10:00:00", pillar="Market Pulse",
@@ -33,7 +33,7 @@ REELS = [
       dict(cta=True),
     ],
     alt="HobbyIQ: pricing a low-numbered parallel from its sister parallels.",
-    caption="Your /5 hasn't sold in months. So what's it worth today? 📉📈\n\nHobbyIQ reads every parallel of the same card in the same grade from YOUR Card Ladder, shows how far each has moved from its high, and works out where yours sits from what it used to sell for against them. It's labeled as an estimate and it never predicts a price.\n\nComps are history. Your AI command center for the hobby.",
+    caption="Your /5 hasn't sold in months. So what's it worth today? 📉📈\n\nHobbyIQ reads every parallel of the same card in the same grade from YOUR Card Ladder, shows how far each has moved from its high, and works out where yours sits from what it used to sell for against them. It's labeled as an estimate and it never predicts a price.\n\nThe hard work, simplified. HobbyIQ works inside your AI.",
     tags="#sportscards #bowman #parallels #cardladder #thehobby"),
 
   dict(slug="r03-receipts", date="2026-12-09T10:00:00", pillar="Receipts",
@@ -47,7 +47,7 @@ REELS = [
       dict(cta=True),
     ],
     alt="HobbyIQ: every price comes with its receipts.",
-    caption="\"Trust me, it's worth it\" isn't a price. 🧾\n\nAsk HobbyIQ to comp a card and you get the receipts with it: the last sale and when, the recent range, how many sales it's built on, and the live eBay listings it's up against. Price it, then back it up.\n\nComps are history. Your AI command center for the hobby.",
+    caption="\"Trust me, it's worth it\" isn't a price. 🧾\n\nAsk HobbyIQ to comp a card and you get the receipts with it: the last sale and when, the recent range, how many sales it's built on, and the live eBay listings it's up against. Price it, then back it up.\n\nThe hard work, simplified. HobbyIQ works inside your AI.",
     tags="#sportscards #thehobby #ebayseller #comps #cardseller"),
 
   dict(slug="r04-comp-mistakes", date="2026-12-10T10:00:00", pillar="Education War",
@@ -61,7 +61,7 @@ REELS = [
       dict(cta=True),
     ],
     alt="HobbyIQ: three comp mistakes that cost collectors money.",
-    caption="3 comp mistakes costing you money. 💸\n\n1️⃣ Comping the wrong parallel. A Refractor isn't a Gold.\n2️⃣ Mixing grades. PSA 9 sales don't belong in a PSA 10 comp.\n3️⃣ Trusting one sale. One outlier isn't the market.\n\nHobbyIQ locks the exact parallel and grade, counts the sales, and tells you when a comp is thin. Save this for your next buy.\n\nComps are history. Your AI command center for the hobby.",
+    caption="3 comp mistakes costing you money. 💸\n\n1️⃣ Comping the wrong parallel. A Refractor isn't a Gold.\n2️⃣ Mixing grades. PSA 9 sales don't belong in a PSA 10 comp.\n3️⃣ Trusting one sale. One outlier isn't the market.\n\nHobbyIQ locks the exact parallel and grade, counts the sales, and tells you when a comp is thin. Save this for your next buy.\n\nThe hard work, simplified. HobbyIQ works inside your AI.",
     tags="#sportscards #thehobby #psa #comps #cardcollector"),
 
   dict(slug="r05-exact-card", date="2026-12-11T10:00:00", pillar="Behind the Engine",
@@ -73,7 +73,7 @@ REELS = [
       dict(cta=True),
     ],
     alt="HobbyIQ: identifying the exact card before pricing it.",
-    caption="Wrong card, wrong price. 🔍\n\nBefore HobbyIQ comps anything, it pins the exact card from your scan: year, set, number, parallel, serial, auto, grade. Only then does it read the sales, so every comp is that card in that grade.\n\nBehind the engine. Your AI command center for the hobby.",
+    caption="Wrong card, wrong price. 🔍\n\nBefore HobbyIQ comps anything, it pins the exact card from your scan: year, set, number, parallel, serial, auto, grade. Only then does it read the sales, so every comp is that card in that grade.\n\nThe hard work, simplified. HobbyIQ works inside your AI.",
     tags="#sportscards #thehobby #baseballcards #cardcollector #psa"),
 
   dict(slug="r06-thin-comp", date="2026-12-12T10:00:00", pillar="Education War",
@@ -85,7 +85,7 @@ REELS = [
       dict(cta=True),
     ],
     alt="HobbyIQ: says so when a comp is thin.",
-    caption="Two sales in 90 days isn't a comp. It's a coin flip. 🪙\n\nWhen the sales are thin, HobbyIQ says so. It tells you how many sales a price is built on, widens to the sister parallels and grades that do sell, and labels the result as an estimate. No fake confidence.\n\nComps are history. Your AI command center for the hobby.",
+    caption="Two sales in 90 days isn't a comp. It's a coin flip. 🪙\n\nWhen the sales are thin, HobbyIQ says so. It tells you how many sales a price is built on, widens to the sister parallels and grades that do sell, and labels the result as an estimate. No fake confidence.\n\nThe hard work, simplified. HobbyIQ works inside your AI.",
     tags="#sportscards #thehobby #sportscardinvesting #comps #baseballcards"),
 
   dict(slug="r07-sunday-movers", date="2026-12-13T10:00:00", pillar="Market Pulse",
@@ -98,22 +98,22 @@ REELS = [
       dict(cta=True),
     ],
     alt="HobbyIQ: weekly value changes across your collection.",
-    caption="Sunday question: what moved this week? 📊\n\nAsk HobbyIQ and get your cards that went up, the ones that went down, biggest swings first, from real sold prices. Then decide what to list Monday.\n\nMarket pulse. Your AI command center for the hobby.",
+    caption="Sunday question: what moved this week? 📊\n\nAsk HobbyIQ and get your cards that went up, the ones that went down, biggest swings first, from real sold prices. Then decide what to list Monday.\n\nThe hard work, simplified. HobbyIQ works inside your AI.",
     tags="#sportscards #thehobby #cardcollector #sportscardinvesting #baseballcards"),
 ]
 
 CAROUSELS = [
   dict(slug="c01-comps-are-history", date="2026-12-08T18:00:00", pillar="Education War",
     slides=[
-      dict(cover=True, kicker="Comps are history", h1="Last sold<br>is not<br>a price.", body="Swipe for how cards really get priced. →"),
-      dict(n="01", kicker="Comps are history", h1="One sale is one<br>data point.", body="A single sale tells you what one buyer paid on one night. It doesn't tell you what yours is worth today."),
-      dict(n="02", kicker="Comps are history", h1="Parallels move<br>together.", body="When a card's /99 and /50 slide, the /5 is sliding too, even if it hasn't sold. Read the family, not just the card."),
-      dict(n="03", kicker="Comps are history", h1="Grades aren't<br>interchangeable.", body="A PSA 9 sale in a PSA 10 comp drags the number down. Keep grades apart."),
-      dict(n="04", kicker="Comps are history", h1="Thin comps<br>should say so.", body="Two sales in 90 days is a guess. Any price built on it should tell you that up front."),
+      dict(cover=True, kicker="Pricing", h1="Last sold<br>is not<br>a price.", body="Swipe for how cards really get priced. →"),
+      dict(n="01", kicker="Pricing", h1="One sale is one<br>data point.", body="A single sale tells you what one buyer paid on one night. It doesn't tell you what yours is worth today."),
+      dict(n="02", kicker="Pricing", h1="Parallels move<br>together.", body="When a card's /99 and /50 slide, the /5 is sliding too, even if it hasn't sold. Read the family, not just the card."),
+      dict(n="03", kicker="Pricing", h1="Grades aren't<br>interchangeable.", body="A PSA 9 sale in a PSA 10 comp drags the number down. Keep grades apart."),
+      dict(n="04", kicker="Pricing", h1="Thin comps<br>should say so.", body="Two sales in 90 days is a guess. Any price built on it should tell you that up front."),
       dict(cta=True, h1="Price the<br>whole picture.", body="HobbyIQ pins the exact card, reads your Card Ladder and the sister parallels, and keeps real sales apart from the estimate."),
     ],
-    alt="Carousel: Comps are history. Why last sold isn't a price.",
-    caption="Last sold is not a price.\n\nOne sale, one buyer, one night. Swipe for four things that actually decide what your card is worth, and save it for your next comp.\n\nComps are history. Your AI command center for the hobby. Nothing happens without your yes.",
+    alt="Carousel: why last sold is not a price.",
+    caption="Last sold is not a price.\n\nOne sale, one buyer, one night. Swipe for four things that actually decide what your card is worth, and save it for your next comp.\n\nThe hard work, simplified. HobbyIQ works inside your AI. Nothing happens without your yes.",
     tags="#sportscards #thehobby #comps #cardladder #sportscardinvesting"),
 
   dict(slug="c02-read-a-comp", date="2026-12-10T18:00:00", pillar="Education War",
@@ -127,7 +127,7 @@ CAROUSELS = [
       dict(cta=True, h1="Or just ask.", body="HobbyIQ runs the whole checklist on any card in seconds, from your Card Ladder and live eBay listings."),
     ],
     alt="Carousel: six questions to read a sports card comp like a dealer.",
-    caption="Read a comp like a dealer. 📋\n\nSix questions before you pay for a card or price one. Save this one. Or ask HobbyIQ to comp it and it runs the whole checklist for you.\n\nComps are history. Your AI command center for the hobby. Nothing happens without your yes.",
+    caption="Read a comp like a dealer. 📋\n\nSix questions before you pay for a card or price one. Save this one. Or ask HobbyIQ to comp it and it runs the whole checklist for you.\n\nThe hard work, simplified. HobbyIQ works inside your AI. Nothing happens without your yes.",
     tags="#sportscards #thehobby #comps #cardcollector #cardshow"),
 
   dict(slug="c03-behind-the-engine", date="2026-12-12T12:00:00", pillar="Behind the Engine",
@@ -141,6 +141,6 @@ CAROUSELS = [
       dict(cta=True, h1="Try it on<br>your toughest card.", body="The one with no comps. That's where it earns its keep."),
     ],
     alt="Carousel: how HobbyIQ goes from a scan to a price in five steps.",
-    caption="Scan to price in five steps. ⚙️\n\nWhat actually happens when you tell HobbyIQ \"comp it.\" Swipe through, then try it on the card in your collection with no comps.\n\nBehind the engine. Your AI command center for the hobby. Nothing happens without your yes.",
+    caption="Scan to price in five steps. ⚙️\n\nWhat actually happens when you tell HobbyIQ \"comp it.\" Swipe through, then try it on the card in your collection with no comps.\n\nThe hard work, simplified. HobbyIQ works inside your AI. Nothing happens without your yes.",
     tags="#sportscards #thehobby #cardladder #baseballcards #psa"),
 ]

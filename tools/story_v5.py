@@ -6,10 +6,10 @@ from playwright.sync_api import sync_playwright
 
 # slug: (problem kicker, problem hook, old-way h1, old-way body, result h1, result body, closing line)
 S = {
- 'r01-comps-are-history': ("Comps are history","Last sold is a<br>rear-view mirror.","One sale.<br>Wrong parallel.","So you guess, and leave money on the table.","Priced on<br>the whole picture.","Every sale, the sister parallels, and a straight answer.","Comps are history."),
+ 'r01-comps-are-history': ("Pricing","Last sold is a<br>rear-view mirror.","One sale.<br>Wrong parallel.","So you guess, and leave money on the table.","Priced on<br>the whole picture.","Every sale, the sister parallels, and a straight answer.","The hard work, simplified."),
  'r02-no-comps-numbered': ("Market pulse","Your /5 hasn't<br>sold in months.","No comps.<br>No clue.","So it sits, or you sell it short.","A real number<br>for a rare card.","Read from the parallels that do sell. Labeled as an estimate.","Price the rare ones."),
  'r03-receipts': ("Receipts","\"Trust me,<br>it's worth it.\"","Buyers don't<br>trust it either.","So they lowball, and you argue.","Price it.<br>Show the receipts.","Last sale, range, count and the live competition.","Show your cards."),
- 'r04-comp-mistakes': ("Education","3 comp mistakes<br>costing you money.","Wrong parallel.<br>Mixed grades.<br>One outlier.","Every one of them moves your number.","A clean comp,<br>every time.","Exact card, right grade, outliers out.","Comps are history."),
+ 'r04-comp-mistakes': ("Education","3 comp mistakes<br>costing you money.","Wrong parallel.<br>Mixed grades.<br>One outlier.","Every one of them moves your number.","A clean comp,<br>every time.","Exact card, right grade, outliers out.","The hard work, simplified."),
  'r05-exact-card': ("Behind the engine","Wrong card.<br>Wrong price.","Close isn't<br>the same card.","A Refractor comped as a Gold is a costly mistake.","The exact card,<br>then the price.","Set, number, parallel, serial and grade first.","Right card. Right price."),
  'r06-thin-comp': ("Straight answers","Two sales<br>in 90 days?","Most tools still<br>give you a number.","Like it's gospel.","Told straight<br>when it's thin.","Widened to the family, labeled an estimate.","No fake confidence."),
  'r07-sunday-movers': ("Sunday pulse","What moved<br>this week?","Checking every<br>card by hand?","Nobody has time for that on a Sunday.","Your movers,<br>in one list.","Up, down, biggest swings first.","Know what moved."),
