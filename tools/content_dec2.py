@@ -14,7 +14,6 @@ REELS = [
       dict(kicker="Consignment", tag="The mess", h1="Whose card<br>sold? Who's<br>owed what?", body="The notes app can't keep up."),
       dict(kicker="Consignment", tag="HobbyIQ does", h1="Every consigner,<br>kept straight.",
            steps=["Tags each card to its owner", "Tracks what sold and where", "Works out what you owe each one", "A clean statement to send them"]),
-      dict(kicker="Consignment", tag="Whatnot too", h1="Works on<br>Whatnot nights.", body="Show's over, everyone's split is done."),
     ], "HobbyIQ: consignment tracking for selling friends' cards.",
     "Selling cards for friends? Keep it straight. 🤝\n\nHobbyIQ tags each card to its owner, tracks what sold on eBay or Whatnot, works out what you owe each consigner, and gives you a clean statement to send them. No more notes app.\n\nYour AI command center for the hobby.",
     "#whatnot #sportscards #thehobby #consignment #cardseller"),
@@ -143,7 +142,7 @@ REELS = [
            steps=["Every payout tied to your ledger", "Profit, card money and inventory", "The exceptions, listed"]),
       dict(kicker="New Year's Eve", tag="Last call", h1="Giveaway ends<br>tonight.", body="One of the first 100 users wins a free year."),
     ], "HobbyIQ: closing the year's books, and the giveaway's last day.",
-    "2026, closed. 🥂\n\nHobbyIQ ties every payout to your ledger and shows profit, card money and inventory, with the exceptions listed. Start 2027 clean.\n\nLast call: the giveaway ends tonight. Sign up at the link in bio. Your first week is free.\n\nYour AI command center for the hobby.",
+    "2026, closed. 🥂\n\nHobbyIQ ties every payout to your ledger and shows profit, card money and inventory, with the exceptions listed. Start 2027 clean.\n\nLast call: the giveaway ends tonight. Sign up at the link in bio. Your first month is free.\n\nYour AI command center for the hobby.",
     "#sportscards #thehobby #cardbusiness #ebayseller #cardcollector"),
 ]
 
@@ -230,17 +229,17 @@ CAROUSELS = [
   C("c11-giveaway-last-call", "2026-12-31T12:00:00", [
       dict(cover=True, kicker="Giveaway", h1="Last call.<br>Ends tonight.", body="One of the first 100 users wins a free year. →"),
       dict(n="01", kicker="How to enter", h1="Follow<br>@hobbyiq.app", body="That's step one."),
-      dict(n="02", kicker="How to enter", h1="Sign up at the<br>link in bio.", body="Your first week is free."),
+      dict(n="02", kicker="How to enter", h1="Sign up at the<br>link in bio.", body="Your first month is free."),
       dict(n="03", kicker="Free entry", h1="Or repost our<br>giveaway post.", body="No purchase necessary. Rules at hobby-iq.com/giveaway."),
       dict(cta=True, h1="Happy<br>New Year.", body="Thanks for a great first month. Here's to a 2027 of better comps."),
     ], "Carousel: last call for the HobbyIQ free-year giveaway.",
-    "Last call: the giveaway ends tonight. 🏆\n\nOne of the first 100 users wins a free year of HobbyIQ. Follow @hobbyiq.app and sign up at the link in bio. Your first week is free. Happy New Year.",
+    "Last call: the giveaway ends tonight. 🏆\n\nOne of the first 100 users wins a free year of HobbyIQ. Follow @hobbyiq.app and sign up at the link in bio. Your first month is free. Happy New Year.",
     "#giveaway #sportscards #thehobby #cardcollector #baseballcards"),
 ]
 
 STORIES = [
   dict(slug="s01-giveaway-tomorrow", date="2026-12-30T19:00:00", kicker="Giveaway", tag="Ends tomorrow",
-       h1="One day left.", body="One of the first 100 users wins a free year of HobbyIQ. Sign up at the link in bio. First week free.",
+       h1="One day left.", body="One of the first 100 users wins a free year of HobbyIQ. Sign up at the link in bio. First month free.",
        alt="HobbyIQ giveaway ends tomorrow."),
   dict(slug="s02-giveaway-today", date="2026-12-31T12:00:00", kicker="Giveaway", tag="Last day",
        h1="Ends<br>tonight.", body="Last chance at a free year of HobbyIQ. Link in bio. Rules at hobby-iq.com/giveaway.",

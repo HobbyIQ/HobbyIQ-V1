@@ -2,7 +2,7 @@
 # Each reel = list of beats. Each beat: dict(kicker, tag, h1, say, steps, body, sub)
 
 GIVEAWAY = (
-    "🏆 First 100 users: one wins a free year. Sign up at the link in bio. Your first week is free.\n\n"
+    "🏆 First 100 users: one wins a free year. Sign up at the link in bio. Your first month is free.\n\n"
     "No purchase necessary: reposting our giveaway post also enters you. 18+, US only. "
     "Rules at hobby-iq.com/giveaway. Not sponsored by or associated with Instagram."
 )

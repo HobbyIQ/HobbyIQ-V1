@@ -49,16 +49,16 @@ def steps(items, shown):
 <p style="margin:0;font-size:40px;line-height:1.25;color:#eaf2ff;font-weight:500">{html.escape(s)}</p></div>"""
     return f'<div style="display:flex;flex-direction:column">{rows}</div>'
 
-def footer(sub="First week free"):
+def footer(sub="First month free"):
     return f"""<div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:32px">
 <img src="{LOGO}" style="width:400px;height:auto"><div style="text-align:right">
 <p style="margin:0;{BC};font-weight:700;font-size:52px;color:#86e04e">hobby-iq.com</p>
 <p style="margin:0;font-size:34px;color:#eaf2ff">{sub}</p></div></div>"""
 
-def cta_story():
+def cta_story(line="Comps are history."):
     return f"""<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:56px;text-align:center">
 <img src="{LOGO}" style="width:820px;height:auto">
-{h1("Comps are history.", 120)}
+{h1(line, 120)}
 <p style="margin:0;font-size:50px;color:#eaf2ff;font-weight:600">Your AI command center for the hobby.</p>
 <p style="margin:0;{BC};font-weight:700;font-size:80px;color:#86e04e">hobby-iq.com</p>
 <p style="margin:0;font-size:42px;color:#93a6c6">First week free · Link in bio</p></div>"""
@@ -132,7 +132,7 @@ def carousel_slide(s, i, total):
         inner = kicker("HobbyIQ", "") + h1(s["h1"], 130) + body(s["body"], 46)
     else:
         inner = (kicker(s["kicker"], f"{s['n']}") + h1(s["h1"], 120) + body(s["body"], 46))
-    return inner + footer("First week free · link in bio")
+    return inner + footer("First month free · link in bio")
 
 def render_carousel(pg, c):
     paths = []
