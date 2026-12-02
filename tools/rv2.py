@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render as R
 from playwright.sync_api import sync_playwright
 
-OUT = os.path.join(R.D, "out_v2"); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(R.D, "out_v3"); os.makedirs(OUT, exist_ok=True)
 FR = os.path.join(R.D, "frames_v2"); os.makedirs(FR, exist_ok=True)
 BC = R.BC
 
@@ -44,8 +44,10 @@ def render_reel_v2(pg, r):
             last = si == len(states) - 1
             dur = (2.0 if b.get("steps") else 1.6) if last else (0.45 if b.get("steps") else 0.8)
             c = os.path.join(d, f"c{k:02d}.mp4"); still(p, dur, c, fade=(si == 0)); clips.append(c); k += 1
+    import demo as DM
+    clips.append(DM.render_demo(pg, r["slug"], d))
     p = os.path.join(d, "cta.png"); R.shoot(pg, R.cta_story(), 1080, 1920, "210px 88px 190px", p)
-    c = os.path.join(d, f"c{k:02d}.mp4"); still(p, 1.5, c, fade=True); clips.append(c)
+    c = os.path.join(d, f"c{k:02d}.mp4"); still(p, 1.2, c, fade=True); clips.append(c)
     lst = os.path.join(d, "list.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in clips))
     out = os.path.join(OUT, r["slug"] + ".mp4")
     R.enc(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
