@@ -16,6 +16,7 @@ import dailyPublishRoutes from "./routes/dailyPublish.routes.js";
 import compiqRoutes from "./routes/compiq.routes.js";
 import portfolioiqRoutes from "./routes/portfolioiq.routes.js";
 import portfolioErpRoutes from "./routes/portfolioiq.erp.routes.js";
+import flipFundRoutes from "./routes/flipFund.routes.js";
 import buyeriqRoutes from "./routes/buyeriq.routes.js";
 // CF-SELL-NOW-RADAR + CF-NOTABLE-SALES-FEED (Drew, 2026-07-17): two
 // seller-intelligence surfaces on the ch_daily_sales corpus. Kept in a
@@ -251,6 +252,9 @@ app.use("/api/buyeriq", buyeriqRoutes);
 // /api/portfolio so the ERP sub-router's path tree is reachable. Same
 // mount-order pattern as /api/alerts/advanced.
 app.use("/api/portfolio/erp", portfolioErpRoutes);
+// CF-FLIP-FUND (Drew, 2026-12-04): profit-only buying. Same mount-order
+// rule as /erp: before the blanket /api/portfolio routers.
+app.use("/api/portfolio/flip-fund", flipFundRoutes);
 // CF-EBAY-IMPORT-REMATCH-ADMIN-MOUNT (Drew, 2026-07-18): mount the
 // rematch routes FIRST among /api/portfolio routers because every
 // other /api/portfolio mount (sellRadarNotableSalesRoutes,

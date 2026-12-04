@@ -86,6 +86,7 @@ import {
   type HoldingIdentityFields,
 } from "./exactPoolSupremacy.js";
 import { staleStampReasonFor, type StaleStampReason, type StampedHolding } from "./pricingContract.js";
+import type { FlipFundSettings } from "./flipFund.service.js";
 
 let _container: Container | null = null;
 let _initPromise: Promise<Container | null> | null = null;
@@ -271,6 +272,13 @@ interface UserDoc {
    * This is a throttle marker, never a price and never a cache of one.
    */
   lastRepriceDispatchAt?: number;
+  /**
+   * CF-FLIP-FUND (Drew, 2026-12-04): profit-only buying settings. Absent →
+   * Flip Fund is off for this user. The totals are never stored here; they
+   * are computed from ledger + purchases + expenses on every read
+   * (flipFund.service.ts), so there is no second copy to drift.
+   */
+  flipFund?: FlipFundSettings;
 }
 
 // ─── CF-PURCHASE-LEDGER-FOUNDATION (2026-07-12) ─────────────────────────────
