@@ -6,8 +6,9 @@
 //   PUT  /api/portfolio/flip-fund         → set up or change the rules
 //   POST /api/portfolio/flip-fund/check   → { price } → fits / short by
 //
-// Session-gated only: every plan gets it (open question in the spec on
-// whether it becomes a paid-tier feature — decide before gating).
+// Session-gated only: every plan gets it (Drew, 2026-12-04: "every plan
+// gets this if they want it in set up"). It is opt-in: nothing exists for
+// a user until they turn it on (PUT), offered as a setup step.
 // The summary is computed on every read from the user's own ledger,
 // purchases and expenses; nothing but the settings is stored.
 
